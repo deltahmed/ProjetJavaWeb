@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Java: Run tests",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "TestC1",
+      "projectName": "test",
+      "classPaths": [
+        "${workspaceFolder}/bin"
+      ],
+      "console": "integratedTerminal"
+    }
+  ]
+}
