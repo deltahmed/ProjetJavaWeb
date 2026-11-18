@@ -3,29 +3,102 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <!-- Dernière version stable de Spring Boot compatible Java 25 (vérifiée sur Maven Central) -->
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.5.16</version>
+    <version>4.1.2</version>
     <relativePath/>
   </parent>
 
   <groupId>fr.projet.philo</groupId>
   <artifactId>diner-philosophes</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>Le dîner des philosophes en microservices</name>
 
   <modules>
-    <module>common</module>
-    <module>monitor-service</module>
-    <module>philosopher-service</module>
-    <module>supervisor-service</module>
+    <module>commun/commun-core</module>
+    <!--module>commun/monitor-service</module-->
   </modules>
 
   <properties>
-    <!-- Cible Java 21 (LTS) ; le JDK installé (25) sait compiler pour cette cible. -->
-    <java.version>21</java.version>
+    <java.version>25</java.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Tests lents exclus par défaut (mvn test) ; le profil -Pintegration les inclut -->
+    <excludedGroups>integration,concurrence,resilience</excludedGroups>
+    <!-- Versions hors BOM Spring Boot : fixées ici, une seule fois -->
+    <curator.version>5.9.0</curator.version>
+    <resilience4j.version>2.4.0</resilience4j.version>
+    <jacoco.version>0.8.16</jacoco.version>
+    <wiremock.version>3.13.1</wiremock.version>
   </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>fr.projet.philo</groupId>
+        <artifactId>commun-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.curator</groupId>
+        <artifactId>curator-recipes</artifactId>
+        <version>${curator.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.curator</groupId>
+        <artifactId>curator-test</artifactId>
+        <version>${curator.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.github.resilience4j</groupId>
+        <artifactId>resilience4j-retry</artifactId>
+        <version>${resilience4j.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.wiremock</groupId>
+        <artifactId>wiremock-standalone</artifactId>
+        <version>${wiremock.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.jacoco</groupId>
+          <artifactId>jacoco-maven-plugin</artifactId>
+          <version>${jacoco.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals><goal>prepare-agent</goal></goals>
+          </execution>
+          <execution>
+            <id>report</id>
+            <phase>verify</phase>
+            <goals><goal>report</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- mvn verify -Pintegration : lance aussi les tests d'intégration, de concurrence et de résilience -->
+    <profile>
+      <id>integration</id>
+      <properties>
+        <excludedGroups/>
+      </properties>
+    </profile>
+  </profiles>
 </project>
