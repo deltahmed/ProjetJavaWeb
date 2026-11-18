@@ -19,7 +19,7 @@
 
   <modules>
     <module>commun/commun-core</module>
-    <!--module>commun/monitor-service</module-->
+    <module>commun/monitor-service</module>
   </modules>
 
   <properties>
