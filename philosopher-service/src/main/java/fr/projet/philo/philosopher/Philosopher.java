@@ -26,7 +26,7 @@ public class Philosopher {
     private static final Logger log = LoggerFactory.getLogger(Philosopher.class);
 
     private final int id;
-    private final LamportClock clock = new LamportClock();
+    private final LamportClock clock;
     private final EventSink sink;
     private final Random random;
     private final Sleeper sleeper;
@@ -41,6 +41,13 @@ public class Philosopher {
 
     public Philosopher(int id, EventSink sink, Random random, Sleeper sleeper, long thinkMaxMs, long eatMaxMs,
                        ForkAccess forks) {
+        this(id, sink, random, sleeper, thinkMaxMs, eatMaxMs, forks, new LamportClock());
+    }
+
+    /** Horloge fournie de l'extérieur : partagée avec le protocole de jetons (étape 4). */
+    public Philosopher(int id, EventSink sink, Random random, Sleeper sleeper, long thinkMaxMs, long eatMaxMs,
+                       ForkAccess forks, LamportClock clock) {
+        this.clock = clock;
         this.forks = forks;
         this.id = id;
         this.sink = sink;

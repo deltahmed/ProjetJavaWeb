@@ -18,11 +18,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param peers       URL de base de tous les philosophes, indexées par id (étape 4)
  * @param retransmitMs période de retransmission des demandes (étape 4)
  * @param zookeeperConnect adresse ZooKeeper (étape 5)
+ * @param pairRule    ring (la mienne + celle du voisin) | random (deux fourchettes quelconques), étapes 4-5
  */
 @ConfigurationProperties(prefix = "philosopher")
 public record PhilosopherProperties(int id, String monitorUrl, long thinkMaxMs, long eatMaxMs, boolean autostart,
                                     String mode, int total, String supervisorUrl, long betweenForksMs,
-                                    List<String> peers, long retransmitMs, String zookeeperConnect) {
+                                    List<String> peers, long retransmitMs, String zookeeperConnect, String pairRule) {
 
     /** Les deux fourchettes du philosophe : la sienne et celle de son voisin (anneau). */
     public int firstFork() {

@@ -1,5 +1,6 @@
 package fr.projet.philo.philosopher;
 
+import fr.projet.philo.common.LamportClock;
 import java.util.Random;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.boot.ApplicationArguments;
@@ -14,9 +15,9 @@ public class PhilosopherRunner implements ApplicationRunner, DisposableBean {
     private final boolean autostart;
     private Thread thread;
 
-    public PhilosopherRunner(PhilosopherProperties props, EventSink sink, ForkAccess forks) {
+    public PhilosopherRunner(PhilosopherProperties props, EventSink sink, ForkAccess forks, LamportClock clock) {
         this.philosopher = new Philosopher(props.id(), sink, new Random(), Thread::sleep,
-                props.thinkMaxMs(), props.eatMaxMs(), forks);
+                props.thinkMaxMs(), props.eatMaxMs(), forks, clock);
         this.autostart = props.autostart();
     }
 
