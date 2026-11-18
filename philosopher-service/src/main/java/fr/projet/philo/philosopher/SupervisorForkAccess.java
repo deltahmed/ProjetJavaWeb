@@ -2,6 +2,7 @@ package fr.projet.philo.philosopher;
 
 import java.util.Map;
 import java.util.Random;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
@@ -23,6 +24,7 @@ public class SupervisorForkAccess implements ForkAccess {
     private final boolean pair;
     private final Random random = new Random();
 
+    @Autowired
     public SupervisorForkAccess(RestClient.Builder builder, PhilosopherProperties props) {
         this.client = builder.baseUrl(props.supervisorUrl()).build();
         this.props = props;
