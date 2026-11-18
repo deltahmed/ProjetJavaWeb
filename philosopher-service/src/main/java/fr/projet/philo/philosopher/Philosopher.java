@@ -30,11 +30,18 @@ public class Philosopher {
     private final EventSink sink;
     private final Random random;
     private final Sleeper sleeper;
+    private final ForkAccess forks;
     private final long thinkMaxMs;
     private final long eatMaxMs;
     private volatile State state = State.THINKING;
 
     public Philosopher(int id, EventSink sink, Random random, Sleeper sleeper, long thinkMaxMs, long eatMaxMs) {
+        this(id, sink, random, sleeper, thinkMaxMs, eatMaxMs, new NoForksImpl());
+    }
+
+    public Philosopher(int id, EventSink sink, Random random, Sleeper sleeper, long thinkMaxMs, long eatMaxMs,
+                       ForkAccess forks) {
+        this.forks = forks;
         this.id = id;
         this.sink = sink;
         this.random = random;
@@ -51,10 +58,14 @@ public class Philosopher {
         state = State.HUNGRY;
         emit(EventType.HUNGRY);
 
-        // Version gâtée : pas d'attente de fourchette, on mange tout de suite.
-        state = State.EATING;
-        emit(EventType.EATING);
-        sleeper.sleep(randomDuration(eatMaxMs));
+        forks.acquire(); // bloque tant qu'on n'a pas les deux fourchettes (immédiat pour les gâtés)
+        try {
+            state = State.EATING;
+            emit(EventType.EATING);
+            sleeper.sleep(randomDuration(eatMaxMs));
+        } finally {
+            forks.release();
+        }
 
         emit(EventType.DONE);
         state = State.THINKING;
@@ -78,6 +89,11 @@ public class Philosopher {
         } catch (RuntimeException e) {
             log.error("événement perdu (monitor injoignable) : {}", event);
         }
+    }
+
+    private static final class NoForksImpl implements ForkAccess {
+        public void acquire() { }
+        public void release() { }
     }
 
     public int id() {

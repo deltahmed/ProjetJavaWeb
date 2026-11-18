@@ -14,9 +14,9 @@ public class PhilosopherRunner implements ApplicationRunner, DisposableBean {
     private final boolean autostart;
     private Thread thread;
 
-    public PhilosopherRunner(PhilosopherProperties props, EventSink sink) {
+    public PhilosopherRunner(PhilosopherProperties props, EventSink sink, ForkAccess forks) {
         this.philosopher = new Philosopher(props.id(), sink, new Random(), Thread::sleep,
-                props.thinkMaxMs(), props.eatMaxMs());
+                props.thinkMaxMs(), props.eatMaxMs(), forks);
         this.autostart = props.autostart();
     }
 
