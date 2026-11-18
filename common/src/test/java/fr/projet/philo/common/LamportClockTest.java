@@ -37,4 +37,24 @@ class LamportClockTest {
         assertThat(seen).hasSize(8000);
         assertThat(clock.current()).isEqualTo(8000);
     }
+
+    @Test
+    void updateSuitLaRegleMaxPlusUn() {
+        LamportClock clock = new LamportClock();
+        clock.tick();                                   // local = 1
+        assertThat(clock.update(10)).isEqualTo(11);     // reçu plus grand : on saute au-delà
+        assertThat(clock.update(3)).isEqualTo(12);      // reçu plus petit : simple incrément
+    }
+
+    @Test
+    void unEvenementApresReceptionEstPosterieurALEmission() {
+        LamportClock emetteur = new LamportClock();
+        LamportClock recepteur = new LamportClock();
+        for (int i = 0; i < 5; i++) {
+            recepteur.tick();
+        }
+        long envoi = emetteur.tick();                   // 1
+        long reception = recepteur.update(envoi);       // 6
+        assertThat(reception).isGreaterThan(envoi);     // causalité : envoi -> réception
+    }
 }
