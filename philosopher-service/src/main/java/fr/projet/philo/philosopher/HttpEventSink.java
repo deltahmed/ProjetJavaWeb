@@ -3,6 +3,7 @@ package fr.projet.philo.philosopher;
 import fr.projet.philo.common.PhilosopherEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -19,6 +20,7 @@ public class HttpEventSink implements EventSink {
     private final RestClient client;
     private final long retryDelayMs;
 
+    @Autowired
     public HttpEventSink(RestClient.Builder builder, PhilosopherProperties props) {
         this(builder.baseUrl(props.monitorUrl()).build(), 200);
     }
