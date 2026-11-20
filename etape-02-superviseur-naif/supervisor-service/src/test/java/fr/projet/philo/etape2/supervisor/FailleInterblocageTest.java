@@ -28,13 +28,17 @@ class FailleInterblocageTest {
         CyclicBarrier allHoldLeft = new CyclicBarrier(n);
         boolean[] gotRight = new boolean[n];
         List<Thread> threads = new ArrayList<>();
+        // Les 5 gauches sont prises ICI, séquentiellement : la HashMap du superviseur n'est pas thread-safe, et ce test
+        // doit constater l'interblocage, pas une écriture perdue (autre faille, voir FailleHashMapTest).
+        for (int i = 0; i < n; i++) {
+            assertThat(table.acquire(i, "P" + i)).isTrue();
+        }
         for (int i = 0; i < n; i++) {
             int me = i;
             threads.add(Thread.ofPlatform().start(() -> {
                 String id = "P" + me;
-                assertThat(table.acquire(me, id)).isTrue();                // gauche : toujours libre ici
                 try {
-                    allHoldLeft.await();                                   // tous tiennent leur gauche
+                    allHoldLeft.await();                                   // tous tiennent leur gauche (voir ci-dessus)
                 } catch (Exception e) {
                     throw new IllegalStateException(e);
                 }

@@ -22,6 +22,7 @@
     <module>commun/monitor-service</module>
     <module>etape-01-philosophes-gates/philosopher-service</module>
     <module>etape-02-superviseur-naif/supervisor-service</module>
+    <module>etape-02-superviseur-naif/philosopher-service</module>
   </modules>
 
   <properties>
