@@ -1,0 +1,7 @@
+**/target/
+.git/
+logs/
+docs/
+*.pdf
+PROGRESS.md
+PROMPT.md

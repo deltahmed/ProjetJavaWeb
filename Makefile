@@ -1,0 +1,37 @@
+# Toutes les commandes de lancement. Seul Docker est requis (JDK et Maven optionnels).
+COMPOSE ?= docker compose
+ET1 = etape-01-philosophes-gates
+ET2 = etape-02-superviseur-naif
+ET3 = etape-03-section-critique
+ET4 = etape-04-protocole-jetons
+ET5 = etape-05-zookeeper
+ET7 = etape-07-master-worker
+ET8 = etape-08-devops
+
+.PHONY: build etape1 etape2 etape3-sans-verrou etape3-avec-verrou etape3 etape4 etape5 etape7 etape8 \
+        demo-interblocage logs down clean test test-integration test-docker verifier
+
+build:
+	./scripts/etape.sh build
+
+etape1: ; ./scripts/etape.sh 1
+etape2: ; ./scripts/etape.sh 2
+etape3-sans-verrou: ; ./scripts/etape.sh 3 sans-verrou
+etape3-avec-verrou: ; ./scripts/etape.sh 3 avec-verrou
+etape3: etape3-avec-verrou
+etape4: ; ./scripts/etape.sh 4
+etape5: ; ./scripts/etape.sh 5
+etape7: ; ./scripts/etape.sh 7
+etape8: ; ./scripts/etape.sh 8
+demo-interblocage: ; ./scripts/etape.sh 2 interblocage
+
+logs: ; ./scripts/etape.sh logs
+down: ; ./scripts/etape.sh down
+clean: ; ./scripts/etape.sh clean
+
+test: ; ./mvnw test
+test-integration: ; ./mvnw verify -Pintegration
+test-docker:
+	docker run --rm -v "$(PWD)":/src -w /src maven:3-eclipse-temurin-25 mvn -B verify -Pintegration
+
+verifier: ; ./scripts/verifier-tout.sh
