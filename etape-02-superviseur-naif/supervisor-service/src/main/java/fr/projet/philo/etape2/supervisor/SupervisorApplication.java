@@ -1,4 +1,4 @@
-package fr.projet.philo.supervisor;
+package fr.projet.philo.etape2.supervisor;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
