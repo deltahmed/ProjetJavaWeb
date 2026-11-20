@@ -1,0 +1,56 @@
+# Étape 3 : superviseur à paire atomique. VARIANTE = sans-verrou | avec-verrou | avec-verrou-equitable.
+x-philosopher: &philosopher
+  build:
+    context: ../
+    args:
+      MODULE: etape-03-section-critique/philosopher-service
+  depends_on:
+    monitor: {condition: service_healthy}
+    supervisor: {condition: service_healthy}
+  environment: &philo-env
+    MONITOR_URL: http://monitor:8080
+    SUPERVISOR_URL: http://supervisor:8080
+    N_PHILOSOPHES: ${N_PHILOSOPHES:-5}
+    SEED: ${SEED:-42}
+    THINK_MIN_MS: ${THINK_MIN_MS:-500}
+    THINK_MAX_MS: ${THINK_MAX_MS:-2000}
+    EAT_MIN_MS: ${EAT_MIN_MS:-500}
+    EAT_MAX_MS: ${EAT_MAX_MS:-1500}
+  restart: unless-stopped
+
+services:
+  monitor:
+    build: {context: ../, args: {MODULE: commun/monitor-service}}
+    environment:
+      ETAPE: "Étape 3 — section critique"
+      VARIANTE: ${VARIANTE:-avec-verrou}
+    ports: ["8080:8080"]
+
+  supervisor:
+    build: {context: ../, args: {MODULE: etape-03-section-critique/supervisor-service}}
+    environment:
+      SPRING_PROFILES_ACTIVE: ${VARIANTE:-avec-verrou}
+      RACE_WINDOW_MS: ${RACE_WINDOW_MS:-5}
+      N_PHILOSOPHES: ${N_PHILOSOPHES:-5}
+    ports: ["8090:8080"]
+
+  philosopher-0:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P0}
+    ports: ["8081:8080"]
+  philosopher-1:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P1}
+    ports: ["8082:8080"]
+  philosopher-2:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P2}
+    ports: ["8083:8080"]
+  philosopher-3:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P3}
+    ports: ["8084:8080"]
+  philosopher-4:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P4}
+    ports: ["8085:8080"]
