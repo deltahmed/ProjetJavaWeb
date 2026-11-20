@@ -30,7 +30,7 @@ case "$cmd" in
     # La variante est transmise par VARIANTE (choisit le profil Spring dans le compose de l'étape)
     if [ "$cmd" = 2 ] && [ "$variant" = interblocage ]; then
       # Réflexion courte + délai entre les deux fourchettes : tous prennent leur gauche, puis attendent leur droite
-      export DELAY_BETWEEN_FORKS_MS=500 THINK_MIN_MS=50 THINK_MAX_MS=200 EAT_MIN_MS=100 EAT_MAX_MS=200
+      export RACE_WINDOW_MS=0 DELAY_BETWEEN_FORKS_MS=1500 THINK_MIN_MS=100 THINK_MAX_MS=400 EAT_MIN_MS=100 EAT_MAX_MS=200
     fi
     VARIANTE="$variant" compose "$dir" up --build -d
     echo; echo "Étape $cmd ${variant:+($variant)} démarrée."
