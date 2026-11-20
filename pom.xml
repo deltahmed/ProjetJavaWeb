@@ -20,6 +20,7 @@
   <modules>
     <module>commun/commun-core</module>
     <module>commun/monitor-service</module>
+    <module>etape-01-philosophes-gates/philosopher-service</module>
   </modules>
 
   <properties>
