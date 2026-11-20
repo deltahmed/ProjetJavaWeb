@@ -111,10 +111,13 @@ public final class ProtocolEngine {
             if (h.x() == h.y() || h.x() < 0 || h.y() < 0 || h.x() >= n || h.y() >= n) {
                 throw new IllegalArgumentException("paire invalide : " + h.x() + "," + h.y());
             }
-            lamport = Math.max(lamport, h.ts());
+            // La demande reçoit un horodatage STRICTEMENT supérieur à tout ce que ce nœud a vu : il dépasse donc toujours
+            // « dernière demande servie » (≥ 1 même si l'horloge externe vaut encore 0) et deux demandes d'un même nœud
+            // sont toujours ordonnées. C'est la règle de Lamport pour un événement local.
+            lamport = Math.max(lamport, h.ts()) + 1;
             a = Math.min(h.x(), h.y());      // ORDRE CROISSANT : c'est ce qui exclut l'interblocage
             b = Math.max(h.x(), h.y());
-            ts = h.ts();
+            ts = lamport;
             seq++;
             phase = Phase.WAITING;
             stage = 1;

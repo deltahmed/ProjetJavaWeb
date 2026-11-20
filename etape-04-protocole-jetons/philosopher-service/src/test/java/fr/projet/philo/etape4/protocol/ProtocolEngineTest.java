@@ -60,7 +60,7 @@ class ProtocolEngineTest {
         List<Effect.BroadcastRequest> broadcasts = effects(st, Effect.BroadcastRequest.class);
         assertThat(broadcasts).hasSize(1);                                  // une seule diffusion : celle de F1
         assertThat(broadcasts.get(0).message().needed()).isEqualTo(1);
-        assertThat(broadcasts.get(0).message().ts()).isEqualTo(7);
+        assertThat(broadcasts.get(0).message().ts()).isEqualTo(8);      // max(0, 7) + 1
         assertThat(st.state().phase()).isEqualTo(Phase.WAITING);
         assertThat(st.state().stage()).isEqualTo(1);
     }
@@ -179,7 +179,7 @@ class ProtocolEngineTest {
         s = step(s, new Input.Hunger(12, 0, 2)).state();                                   // demande en cours (F0)
         ProtocolEngine.Step st = step(s, new Input.Timeout());
         Message.Request again = effects(st, Effect.BroadcastRequest.class).get(0).message();
-        assertThat(again.ts()).isEqualTo(12);
+        assertThat(again.ts()).isEqualTo(13);
         assertThat(again.seq()).isEqualTo(1);
         assertThat(again.msgId()).isEqualTo(Message.requestId(1, 1, 0));                    // MÊME identifiant
         Message.Token resent = effects(st, Effect.SendToken.class).get(0).message();
