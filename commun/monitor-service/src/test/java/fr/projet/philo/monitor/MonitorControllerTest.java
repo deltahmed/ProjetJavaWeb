@@ -62,6 +62,9 @@ class MonitorControllerTest {
 
     @Test
     void pageDuTableauDeBordEstServie() throws Exception {
-        mvc.perform(get("/index.html")).andExpect(status().isOk()).andExpect(content().string(containsString("Dîner des philosophes")));
+        // Les ressources statiques n'annoncent pas de charset en MockMvc : on décode explicitement en UTF-8
+        String page = mvc.perform(get("/index.html")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        org.assertj.core.api.Assertions.assertThat(page).contains("Dîner des philosophes");
     }
 }
