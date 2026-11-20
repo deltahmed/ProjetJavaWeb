@@ -33,4 +33,12 @@ public class LamportClock {
     public long current() {
         return value.get();
     }
+
+    /**
+     * Avance l'horloge jusqu'à au moins {@code target}, SANS ajouter 1 (monotone, jamais de recul). Sert à synchroniser
+     * l'horloge d'un moteur de protocole pur (qui garde sa propre valeur) avec celle qui estampille les événements.
+     */
+    public long advanceTo(long target) {
+        return value.updateAndGet(local -> Math.max(local, target));
+    }
 }

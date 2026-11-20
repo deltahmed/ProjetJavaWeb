@@ -64,4 +64,13 @@ class LamportClockTest {
         assertThat(pool.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
         assertThat(seen).hasSize(8000);
     }
+
+    @org.junit.jupiter.api.Test
+    void advanceToNeReculeJamaisEtNAjoutePasUn() {
+        LamportClock clock = new LamportClock();
+        clock.advanceTo(10);
+        assertThat(clock.current()).isEqualTo(10);
+        clock.advanceTo(4);
+        assertThat(clock.current()).isEqualTo(10);
+    }
 }
