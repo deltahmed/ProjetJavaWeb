@@ -28,6 +28,10 @@ case "$cmd" in
     dir="${DIRS[$cmd]:?étape inconnue : $cmd}"
     "$0" down >/dev/null 2>&1 || true   # une seule étape à la fois : mêmes ports
     # La variante est transmise par VARIANTE (choisit le profil Spring dans le compose de l'étape)
+    if [ "$cmd" = 2 ] && [ "$variant" = interblocage ]; then
+      # Réflexion courte + délai entre les deux fourchettes : tous prennent leur gauche, puis attendent leur droite
+      export DELAY_BETWEEN_FORKS_MS=500 THINK_MIN_MS=50 THINK_MAX_MS=200 EAT_MIN_MS=100 EAT_MAX_MS=200
+    fi
     VARIANTE="$variant" compose "$dir" up --build -d
     echo; echo "Étape $cmd ${variant:+($variant)} démarrée."
     echo "  Dashboard : http://localhost:8080"
