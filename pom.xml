@@ -26,6 +26,7 @@
     <module>etape-03-section-critique/supervisor-service</module>
     <module>etape-03-section-critique/philosopher-service</module>
     <module>etape-04-protocole-jetons/philosopher-service</module>
+    <module>etape-05-zookeeper/philosopher-service</module>
   </modules>
 
   <properties>
