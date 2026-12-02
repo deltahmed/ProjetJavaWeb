@@ -1,0 +1,28 @@
+# Glossaire
+- **ACK** : accusé de réception (ici HTTP 2xx).
+- **Acteur** : composant traitant ses messages un par un sur un seul thread.
+- **Amdahl** : loi bornant l'accélération par la fraction séquentielle.
+- **At-least-once** : livraison au moins une fois (doublons possibles).
+- **BFS / BSP** : parcours en largeur / calcul par super-étapes synchrones.
+- **CAS** : compare-and-swap, écriture atomique conditionnelle.
+- **Coffman** : 4 conditions de l'interblocage.
+- **Consensus** : accord de nœuds sur une valeur malgré des pannes.
+- **CSR** : stockage de graphe en tableaux (sommets, offsets, cibles).
+- **Fencing token** : numéro croissant qui permet à une ressource de rejeter un ancien détenteur de verrou.
+- **Gigue (jitter)** : aléa ajouté aux délais de retry.
+- **Happens-before** : relation du modèle mémoire Java garantissant la visibilité.
+- **Heartbeat** : signal périodique de vie.
+- **Idempotence** : rejouer une opération a le même effet que la jouer une fois.
+- **Indice de Jain** : mesure d'équité dans [1/n, 1].
+- **Jeton** : droit exclusif unique d'utiliser une fourchette.
+- **KRaft** : Kafka sans ZooKeeper (Raft intégré).
+- **Lamport (horloge)** : compteur logique respectant la causalité.
+- **Leader / quorum** : nœud ordonnant les écritures / majorité nécessaire (2f+1).
+- **MDC** : contexte de journalisation par thread.
+- **Partition (Kafka)** : journal ordonné ; unité de parallélisme.
+- **Rééquilibrage** : réattribution des partitions entre consommateurs.
+- **Sûreté / vivacité** : « rien de mauvais n'arrive » / « quelque chose de bon finit par arriver ».
+- **Super-étape** : niveau d'un BFS BSP séparé par une barrière.
+- **TOCTOU** : vérifier puis agir sans atomicité.
+- **Vecteur (horloge)** : un compteur par nœud, détecte la concurrence.
+- **Znode éphémère séquentiel** : nœud ZooKeeper lié à la session, numéroté.
