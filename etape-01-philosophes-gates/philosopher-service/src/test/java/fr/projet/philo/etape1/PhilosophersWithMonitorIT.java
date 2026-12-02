@@ -33,7 +33,7 @@ class PhilosophersWithMonitorIT {
     @Test
     void troisPhilosophesGatesMangentSimultanementEtLeMoniteurLesVoit() throws Exception {
         try (ConfigurableApplicationContext monitor = new SpringApplicationBuilder(MonitorApplication.class)
-                .properties("server.port=0").run()) {
+                .run(java.util.stream.Stream.of("server.port=0").map(x -> "--" + x).toArray(String[]::new))) {
             String url = "http://localhost:" + monitor.getEnvironment().getProperty("local.server.port");
             List<HttpEventPublisher> publishers = new java.util.ArrayList<>();
             List<Thread> threads = new java.util.ArrayList<>();

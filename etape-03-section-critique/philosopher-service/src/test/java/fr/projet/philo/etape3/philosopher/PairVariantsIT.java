@@ -32,9 +32,9 @@ class PairVariantsIT {
 
     private View run(String profile, int seconds) throws Exception {
         try (ConfigurableApplicationContext monitor = new SpringApplicationBuilder(MonitorApplication.class)
-                .properties("server.port=0").run();
+                .run(java.util.stream.Stream.of("server.port=0").map(x -> "--" + x).toArray(String[]::new));
              ConfigurableApplicationContext supervisor = new SpringApplicationBuilder(SupervisorApplication.class)
-                     .profiles(profile).properties("server.port=0", "supervisor.race-window-ms=2").run()) {
+                     .profiles(profile).run(java.util.stream.Stream.of("server.port=0", "supervisor.race-window-ms=2").map(x -> "--" + x).toArray(String[]::new))) {
             String monitorUrl = "http://localhost:" + monitor.getEnvironment().getProperty("local.server.port");
             String supervisorUrl = "http://localhost:" + supervisor.getEnvironment().getProperty("local.server.port");
             List<Thread> threads = new ArrayList<>();

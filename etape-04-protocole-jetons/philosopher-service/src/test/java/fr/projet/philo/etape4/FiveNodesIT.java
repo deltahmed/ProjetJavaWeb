@@ -37,7 +37,7 @@ class FiveNodesIT {
         List<ConfigurableApplicationContext> contexts = new ArrayList<>();
         try {
             ConfigurableApplicationContext monitor = new SpringApplicationBuilder(fr.projet.philo.monitor.MonitorApplication.class)
-                    .properties("server.port=0").run();
+                    .run(java.util.stream.Stream.of("server.port=0").map(x -> "--" + x).toArray(String[]::new));
             contexts.add(monitor);
             String monitorUrl = "http://localhost:" + monitor.getEnvironment().getProperty("local.server.port");
 
@@ -48,11 +48,11 @@ class FiveNodesIT {
                 peers.append(i > 0 ? "," : "").append("http://localhost:").append(ports[i]);
             }
             for (int i = 0; i < 5; i++) {
-                contexts.add(new SpringApplicationBuilder(PhilosopherApplication.class).properties(
+                contexts.add(new SpringApplicationBuilder(PhilosopherApplication.class).run(java.util.stream.Stream.of(
                         "server.port=" + ports[i], "philo.id=P" + i, "philo.total=5", "philo.peers=" + peers,
                         "philo.monitor-url=" + monitorUrl, "philo.strategy=least-contended", "philo.retransmit-ms=300",
                         "philo.min-think-ms=1", "philo.max-think-ms=20", "philo.min-eat-ms=10", "philo.max-eat-ms=40",
-                        "spring.application.name=philo" + i, "spring.jmx.enabled=false").run());
+                        "spring.application.name=philo" + i, "spring.jmx.enabled=false").map(x -> "--" + x).toArray(String[]::new)));
             }
 
             RestClient client = RestClient.create(monitorUrl);
