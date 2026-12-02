@@ -27,6 +27,7 @@
     <module>etape-03-section-critique/philosopher-service</module>
     <module>etape-04-protocole-jetons/philosopher-service</module>
     <module>etape-05-zookeeper/philosopher-service</module>
+    <module>etape-06-tests</module>
   </modules>
 
   <properties>
@@ -39,6 +40,7 @@
     <resilience4j.version>2.4.0</resilience4j.version>
     <jacoco.version>0.8.16</jacoco.version>
     <wiremock.version>3.13.1</wiremock.version>
+    <jqwik.version>1.9.3</jqwik.version>
   </properties>
 
   <dependencyManagement>

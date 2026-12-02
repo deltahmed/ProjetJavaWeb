@@ -44,8 +44,9 @@ class ProtocolNodeUnitTest {
                 }
             });
             ArgumentCaptor<Message> sent = ArgumentCaptor.forClass(Message.class);
-            verify(transport, timeout(2000)).broadcast(sent.capture());
-            Message.Request request = (Message.Request) sent.getValue();
+            // Deux diffusions : F1 (que je détiens et verrouille) puis F2 (celle qui me manque) ; on examine la première
+            verify(transport, timeout(2000).atLeastOnce()).broadcast(sent.capture());
+            Message.Request request = (Message.Request) sent.getAllValues().get(0);
             assertThat(request.from()).isEqualTo(1);
             assertThat(request.needed()).isEqualTo(1);
             assertThat(request.forks()).containsExactly(1, 2);

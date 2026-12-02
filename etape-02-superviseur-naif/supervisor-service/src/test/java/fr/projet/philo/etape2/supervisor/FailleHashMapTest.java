@@ -31,7 +31,7 @@ class FailleHashMapTest {
             List<Thread> ts = new ArrayList<>();
             for (int t = 0; t < threads; t++) {
                 int base = t * perThread;
-                ts.add(Thread.ofPlatform().start(() -> {
+                ts.add(Thread.ofPlatform().daemon().start(() -> {
                     try {
                         gate.await();
                     } catch (InterruptedException e) {
@@ -43,10 +43,15 @@ class FailleHashMapTest {
                 }));
             }
             gate.countDown();
+            boolean hung = false;
             for (Thread t : ts) {
-                t.join();
+                t.join(3000);
+                hung |= t.isAlive();     // thread bloqué dans la HashMap corrompue : variante FATALE de la même faille
             }
-            observed = map.size() != threads * perThread;
+            observed = hung || map.size() != threads * perThread;
+            if (hung) {
+                break;                   // threads daemon : sans effet sur la suite des tests
+            }
             if (observed) {
                 assertThat(map.size()).isLessThan(threads * perThread);   // écritures perdues : faille constatée
             }
