@@ -1,0 +1,54 @@
+# Étape 7 : Master-Worker sur un graphe. Master 8100, workers 8101 et suivants. Le moniteur commun est aussi lancé (8080).
+x-worker: &worker
+  build:
+    context: ../
+    args:
+      MODULE: etape-07-master-worker/graph-compute
+  depends_on:
+    master: {condition: service_healthy}
+  restart: unless-stopped
+
+services:
+  monitor:
+    build: {context: ../, args: {MODULE: commun/monitor-service}}
+    environment:
+      ETAPE: "Étape 7 — Master-Worker"
+    ports: ["8080:8080"]
+
+  master:
+    build:
+      context: ../
+      args:
+        MODULE: etape-07-master-worker/graph-compute
+    environment:
+      ROLE: MASTER
+      TASK_TIMEOUT_MS: ${TASK_TIMEOUT_MS:-10000}
+      SPECULATIVE_AFTER_MS: ${SPECULATIVE_AFTER_MS:-4000}
+    ports: ["8100:8080"]
+
+  worker-1:
+    <<: *worker
+    environment:
+      ROLE: WORKER
+      WORKER_ID: w1
+      SELF_URL: http://worker-1:8080
+      MASTER_URL: http://master:8080
+    ports: ["8101:8080"]
+
+  worker-2:
+    <<: *worker
+    environment:
+      ROLE: WORKER
+      WORKER_ID: w2
+      SELF_URL: http://worker-2:8080
+      MASTER_URL: http://master:8080
+    ports: ["8102:8080"]
+
+  worker-3:
+    <<: *worker
+    environment:
+      ROLE: WORKER
+      WORKER_ID: w3
+      SELF_URL: http://worker-3:8080
+      MASTER_URL: http://master:8080
+    ports: ["8103:8080"]

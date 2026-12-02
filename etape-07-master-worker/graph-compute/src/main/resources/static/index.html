@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Master — calcul de graphe</title>
+<style>body{font-family:system-ui;margin:2rem;max-width:60rem}pre{background:#f4f4f4;padding:1rem;overflow:auto}button{margin-right:.5rem}</style></head>
+<body><h1>Master-Worker : graphe</h1>
+<p>Workers vivants : <b id="w">?</b></p>
+<label>générateur <select id="g"><option>er</option><option>ba</option></select></label>
+<label>sommets <input id="n" value="20000" size="7"></label>
+<label>arêtes (er) <input id="m" value="100000" size="8"></label>
+<label>k (ba) <input id="k" value="3" size="3"></label>
+<p><button onclick="degrees()">Degrés</button><button onclick="reach()">Accessibilité 0 → 1</button></p>
+<pre id="out">—</pre>
+<script>
+const spec=()=>({generator:g.value,n:+n.value,m:+m.value,k:+k.value,seed:1});
+async function start(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const {jobId}=await r.json();poll(jobId)}
+const degrees=()=>start('/api/jobs/degrees',{graph:spec()});
+const reach=()=>start('/api/jobs/reach',{graph:spec(),source:0,target:1});
+async function poll(id){const j=await (await fetch('/api/jobs/'+id)).json();out.textContent=JSON.stringify(j,null,1);if(j.status==='RUNNING')setTimeout(()=>poll(id),500)}
+setInterval(async()=>{try{w.textContent=(await (await fetch('/api/workers')).json()).length}catch(e){}},1000);
+</script></body></html>

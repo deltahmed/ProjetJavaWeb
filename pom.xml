@@ -28,6 +28,7 @@
     <module>etape-04-protocole-jetons/philosopher-service</module>
     <module>etape-05-zookeeper/philosopher-service</module>
     <module>etape-06-tests</module>
+    <module>etape-07-master-worker/graph-compute</module>
   </modules>
 
   <properties>
