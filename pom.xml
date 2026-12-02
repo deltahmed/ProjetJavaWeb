@@ -29,6 +29,7 @@
     <module>etape-05-zookeeper/philosopher-service</module>
     <module>etape-06-tests</module>
     <module>etape-07-master-worker/graph-compute</module>
+    <module>etape-08-devops/philosopher-service</module>
   </modules>
 
   <properties>

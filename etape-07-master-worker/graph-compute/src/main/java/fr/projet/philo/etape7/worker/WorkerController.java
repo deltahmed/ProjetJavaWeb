@@ -22,14 +22,17 @@ public class WorkerController {
     private volatile long delayMs;
     private volatile boolean failing;
     private final AtomicLong done = new AtomicLong();
+    private final io.micrometer.core.instrument.MeterRegistry registry;
 
-    public WorkerController(@Value("${graph.worker-id:w0}") String workerId) {
+    public WorkerController(@Value("${graph.worker-id:w0}") String workerId, io.micrometer.core.instrument.MeterRegistry registry) {
         this.workerId = workerId;
+        this.registry = registry;
     }
 
     @PostMapping("/api/tasks")
     public ResponseEntity<TaskResult> run(@RequestBody Task task) throws InterruptedException {
         if (failing) {
+            registry.counter("graph.tasks", "status", "failed").increment();
             return ResponseEntity.status(500).build();
         }
         if (delayMs > 0) {
@@ -37,6 +40,7 @@ public class WorkerController {
         }
         TaskResult result = WorkerComputation.run(task, workerId);
         done.incrementAndGet();
+        registry.counter("graph.tasks", "status", "done").increment();
         return ResponseEntity.ok(result);
     }
 

@@ -1,0 +1,49 @@
+# StatefulSet (et pas Deployment) : identité réseau STABLE (philosopher-0..4) et ordre de démarrage ; chaque philosophe
+# est un pair unique dont le nom DNS sert de découverte et dont l'indice fixe son jeton d'origine.
+apiVersion: v1
+kind: Service
+metadata:
+  name: philosopher
+spec:
+  clusterIP: None            # Service headless : DNS philosopher-N.philosopher
+  selector: {app: philosopher}
+  ports: [{port: 8080, name: http}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: philosopher
+spec:
+  serviceName: philosopher
+  replicas: 5
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels: {app: philosopher}
+  template:
+    metadata:
+      labels: {app: philosopher}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /actuator/prometheus
+        prometheus.io/port: "8080"
+    spec:
+      containers:
+        - name: philosopher
+          image: diner-philosopher:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8080}]
+          envFrom:
+            - configMapRef: {name: diner-config}
+            - secretRef: {name: diner-secret}
+          env:
+            - name: POD_NAME           # philosopher-3 → identifiant P3
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: 8080}
+            initialDelaySeconds: 30
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: 8080}
+            initialDelaySeconds: 15

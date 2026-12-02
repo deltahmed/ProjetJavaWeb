@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: diner-config
+data:
+  N_PHILOSOPHES: "5"
+  STRATEGY: "least-contended"
+  SEED: "42"
+  THINK_MIN_MS: "500"
+  THINK_MAX_MS: "2000"
+  EAT_MIN_MS: "500"
+  EAT_MAX_MS: "1500"
+  RETRANSMIT_MS: "2000"
+  MONITOR_URL: "http://monitor:8080"
+  # Découverte des pairs : DNS stable du Service headless « philosopher » (philosopher-N.philosopher)
+  PEERS: "http://philosopher-0.philosopher:8080,http://philosopher-1.philosopher:8080,http://philosopher-2.philosopher:8080,http://philosopher-3.philosopher:8080,http://philosopher-4.philosopher:8080"

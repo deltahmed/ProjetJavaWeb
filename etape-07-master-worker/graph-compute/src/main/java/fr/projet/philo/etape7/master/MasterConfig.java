@@ -16,6 +16,7 @@ public class MasterConfig {
     }
 
     @Bean(destroyMethod = "close")
+    @org.springframework.context.annotation.Profile("!kafka")
     HttpTaskTransport transport(@Value("${graph.task-timeout-ms:10000}") long timeoutMs) {
         return new HttpTaskTransport(timeoutMs);
     }
@@ -26,5 +27,12 @@ public class MasterConfig {
                           @Value("${graph.speculative-after-ms:4000}") long speculativeMs,
                           @Value("${graph.max-attempts:4}") int maxAttempts) {
         return new JobService(registry, transport, taskTimeoutMs, speculativeMs, maxAttempts);
+    }
+
+    /** Profil kafka : tâches et résultats passent par les topics graph-tasks / graph-results. */
+    @Bean(destroyMethod = "close")
+    @org.springframework.context.annotation.Profile("kafka")
+    fr.projet.philo.etape7.kafka.KafkaTaskTransport kafkaTransport(@Value("${KAFKA_BOOTSTRAP:localhost:9092}") String bootstrap) {
+        return new fr.projet.philo.etape7.kafka.KafkaTaskTransport(bootstrap);
     }
 }

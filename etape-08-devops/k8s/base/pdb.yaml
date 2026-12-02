@@ -1,0 +1,9 @@
+# Au plus un philosophe volontairement indisponible à la fois (maintenance de nœud) : un jeton perdu bloque ses demandeurs
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: philosopher-pdb
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {app: philosopher}

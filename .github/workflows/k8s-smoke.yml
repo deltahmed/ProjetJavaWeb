@@ -1,0 +1,35 @@
+name: k8s-smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['etape-08-devops/**', 'Dockerfile']
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: diner
+      - name: Construire et charger les images dans kind
+        run: |
+          for m in "monitor:commun/monitor-service" "philosopher:etape-08-devops/philosopher-service"; do
+            name=${m%%:*}; path=${m##*:}
+            docker build --build-arg MODULE=$path -t diner-$name:ci .
+            kind load docker-image diner-$name:ci --name diner
+          done
+      - name: Déployer
+        run: |
+          kubectl apply -k etape-08-devops/k8s/overlays/dev
+          kubectl -n diner rollout status deploy/monitor --timeout=180s
+          kubectl -n diner rollout status statefulset/philosopher --timeout=240s
+      - name: Smoke test (le dashboard répond et des repas ont lieu)
+        run: |
+          kubectl -n diner port-forward svc/monitor 8080:8080 &
+          sleep 5
+          for i in $(seq 1 30); do
+            meals=$(curl -s localhost:8080/api/stats | python3 -c "import sys,json; print(json.load(sys.stdin)['meals'])" || echo 0)
+            echo "repas=$meals"; [ "$meals" -ge 5 ] && exit 0; sleep 5
+          done
+          exit 1

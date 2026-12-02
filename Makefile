@@ -8,7 +8,7 @@ ET5 = etape-05-zookeeper
 ET7 = etape-07-master-worker
 ET8 = etape-08-devops
 
-.PHONY: build etape1 etape2 etape3-sans-verrou etape3-avec-verrou etape3-equitable etape3 etape4 etape5 etape7 etape8 \
+.PHONY: bench k8s-up k8s-down slides rapport build etape1 etape2 etape3-sans-verrou etape3-avec-verrou etape3-equitable etape3 etape4 etape5 etape7 etape8 \
         demo-interblocage logs down clean test test-integration test-docker verifier
 
 build:
@@ -32,6 +32,14 @@ clean: ; ./scripts/etape.sh clean
 
 test: ; ./mvnw test
 test-integration: ; ./mvnw verify -Pintegration
+bench: ; ./scripts/bench.sh
+k8s-up: ; ./scripts/k8s.sh up
+k8s-down: ; ./scripts/k8s.sh down
+slides:
+	docker run --rm -v "$(PWD)/docs/oral":/home/marp/app/:Z marpteam/marp-cli slides.md --pdf --pptx --allow-local-files
+rapport:
+	docker run --rm -v "$(PWD)/docs":/data:Z pandoc/extra rapport.md -o rapport.pdf --pdf-engine=xelatex --toc
+
 test-docker:
 	docker run --rm -v "$(PWD)":/src -w /src maven:3-eclipse-temurin-25 mvn -B verify -Pintegration
 
