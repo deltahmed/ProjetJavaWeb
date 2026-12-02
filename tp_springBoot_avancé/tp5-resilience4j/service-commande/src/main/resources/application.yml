@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: service-commande
+
+client:
+  url: ${CLIENT_URL:http://localhost:8081}
+
+resilience4j:
+  retry:
+    instances:
+      clientService:
+        max-attempts: 3
+        wait-duration: 1s
+        # Si le circuit est OPEN, reessayer ne sert a rien : on bascule directement sur le fallback.
+        ignore-exceptions:
+          - io.github.resilience4j.circuitbreaker.CallNotPermittedException
+
+  circuitbreaker:
+    instances:
+      clientService:
+        sliding-window-size: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+        # Par defaut minimum-number-of-calls = 100 : le circuit ne s'ouvrirait jamais avec une
+        # fenetre de 5. On l'aligne sur la taille de la fenetre.
+        minimum-number-of-calls: 5
+        register-health-indicator: true
+
+  timelimiter:
+    instances:
+      clientService:
+        timeout-duration: 2s
+        cancel-running-future: true
+
+# Observation du Circuit Breaker :  GET http://localhost:8080/actuator/circuitbreakers
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,circuitbreakers,circuitbreakerevents,retries
+  health:
+    circuitbreakers:
+      enabled: true
+
+logging:
+  level:
+    io.github.resilience4j: DEBUG

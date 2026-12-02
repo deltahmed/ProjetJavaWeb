@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: service-client
+
+# Delai artificiel (ms) pour la partie 8 "Simuler un service lent"
+client:
+  delay-ms: ${CLIENT_DELAY_MS:0}

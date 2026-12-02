@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: eureka-service
+
+server:
+  port: 8761
+
+eureka:
+  client:
+    # Le serveur Eureka ne doit ni s'enregistrer lui-meme, ni telecharger le registre
+    # (il EST le registre).
+    register-with-eureka: false
+    fetch-registry: false

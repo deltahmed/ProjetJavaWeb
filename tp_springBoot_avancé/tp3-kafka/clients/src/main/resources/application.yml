@@ -1,0 +1,24 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: clients
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      # Identifiant du groupe de consommateurs. Kafka memorise l'offset lu PAR GROUPE :
+      # c'est ce qui permet de reprendre apres un arret (question 1.6).
+      group-id: ${GROUP_ID:clients-group}
+      # Premier demarrage d'un groupe : lire le topic depuis le debut (sinon : seulement les nouveaux messages)
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.value.default.type: com.example.clients.CommandeCreee
+        spring.json.use.type.headers: false
+        spring.json.trusted.packages: "*"

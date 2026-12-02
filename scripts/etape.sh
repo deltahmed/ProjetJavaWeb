@@ -9,7 +9,13 @@ declare -A DIRS=( [1]=etape-01-philosophes-gates [2]=etape-02-superviseur-naif [
 
 compose() { # compose <dossier> <args...> : le fichier .env racine fournit les paramètres
   local dir="$1"; shift
-  docker compose --env-file .env -f "$dir/docker-compose.yml" "$@"
+  if docker compose version >/dev/null 2>&1; then
+    docker compose --env-file .env -f "$dir/docker-compose.yml" "$@"
+  elif command -v docker-compose >/dev/null 2>&1; then
+    docker-compose --env-file .env -f "$dir/docker-compose.yml" "$@"
+  else
+    echo "Docker Compose est requis. Fedora : sudo dnf install docker-compose   (ou plugin docker-compose-plugin)" >&2; exit 1
+  fi
 }
 
 

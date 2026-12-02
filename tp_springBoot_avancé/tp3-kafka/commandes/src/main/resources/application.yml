@@ -1,0 +1,18 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: commandes
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false   # LocalDate -> "2026-10-23" et non [2026,10,23]
+  kafka:
+    # Connexion du producteur au broker
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all          # le broker confirme apres ecriture repliquee : pas de perte silencieuse
+      properties:
+        spring.json.add.type.headers: false   # pas d'en-tete avec le nom de classe Java : consommateurs independants

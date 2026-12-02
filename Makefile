@@ -8,7 +8,7 @@ ET5 = etape-05-zookeeper
 ET7 = etape-07-master-worker
 ET8 = etape-08-devops
 
-.PHONY: bench k8s-up k8s-down slides rapport build etape1 etape2 etape3-sans-verrou etape3-avec-verrou etape3-equitable etape3 etape4 etape5 etape7 etape8 \
+.PHONY: tp1 tp2 tp2-philo tp2-philo-naif tp2-philo-ordonne tp3 tp3-groupes tp3-philo tp3-philo-distribue tp4 tp5 tp5-lent tp-down bench k8s-up k8s-down slides rapport build etape1 etape2 etape3-sans-verrou etape3-avec-verrou etape3-equitable etape3 etape4 etape5 etape7 etape8 \
         demo-interblocage logs down clean test test-integration test-docker verifier
 
 build:
@@ -44,3 +44,9 @@ test-docker:
 	docker run --rm -v "$(PWD)":/src -w /src maven:3-eclipse-temurin-25 mvn -B verify -Pintegration
 
 verifier: ; ./scripts/verifier-tout.sh
+
+# TP Spring Boot avancé (dossier tp_springBoot_avancé) : mêmes commandes depuis la racine
+TPDIR = tp_springBoot_avancé
+tp1 tp2 tp2-philo tp2-philo-naif tp2-philo-ordonne tp3 tp3-groupes tp3-philo tp3-philo-distribue tp4 tp5 tp5-lent:
+	$(MAKE) -C $(TPDIR) $@
+tp-down: ; $(MAKE) -C $(TPDIR) down

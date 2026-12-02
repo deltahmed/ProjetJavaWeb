@@ -1,0 +1,32 @@
+Kafka
+On remplace les appels REST directs par une communication **asynchrone par événements**.
+
+- `commandes` publie un événement `CommandeCreee` dans Kafka.
+- `clients` et `statistiques` consomment cet événement indépendamment.
+- Kafka conserve les messages, même si un consommateur est arrêté.
+- Les groupes Kafka permettent soit de répartir la charge, soit de diffuser le message à plusieurs services.
+
+Objectif : **découpler les microservices** et éviter qu’un service indisponible bloque les autres.
+
+Eureka
+On met en place un **annuaire de services**.
+
+- Eureka Server enregistre les microservices disponibles.
+- Les clients Eureka s’enregistrent automatiquement avec leur nom et leur port.
+- Un service peut rechercher un autre service par son nom au lieu d’utiliser une URL fixe.
+- Eureka facilite aussi la découverte de plusieurs instances et la répartition de charge.
+
+Objectif : remplacer les adresses codées en dur par une **découverte dynamique des services**.
+
+Resilience4j
+On protège les appels entre microservices contre les pannes.
+
+- **Retry** : réessayer un appel en cas d’échec temporaire.
+- **Circuit Breaker** : bloquer rapidement les appels vers un service définitivement indisponible.
+- **Fallback** : retourner une réponse dégradée au lieu d’une erreur.
+- **TimeLimiter** : arrêter l’attente si un service est trop lent.
+- **Bulkhead** : limiter le nombre d’appels simultanés.
+
+Objectif : éviter les **pannes en cascade** et maintenir une réponse acceptable même lorsqu’un service tombe en panne.
+
+En résumé : Kafka gère la communication asynchrone, Eureka localise les services, et Resilience4j rend les appels plus résistants aux pannes.

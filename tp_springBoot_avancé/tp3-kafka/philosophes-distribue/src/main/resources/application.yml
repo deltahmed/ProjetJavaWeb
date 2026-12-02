@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: philosophe-distribue-${PHILO_ID:0}
+  main:
+    web-application-type: none
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+philo:
+  id: ${PHILO_ID:0}
+  nombre: ${N_PHILOSOPHES:5}
+  repas: ${REPAS:2}
+  run-id: ${RUN_ID:dev}
+  topic-demandes: fourchettes-demandes-${RUN_ID:dev}
+  topic-reponses: fourchettes-reponses-${RUN_ID:dev}

@@ -1,0 +1,13 @@
+spring:
+  application:
+    # Nom sous lequel le service est enregistre dans Eureka
+    name: a-bootiful-client
+
+server:
+  # Pour lancer une 2e instance :  --server.port=8081
+  port: ${SERVER_PORT:8080}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
