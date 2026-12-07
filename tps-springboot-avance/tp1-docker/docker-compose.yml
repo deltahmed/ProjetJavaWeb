@@ -1,0 +1,11 @@
+# TP1 : deux instances du même service
+name: tp
+services:
+  hello-1:
+    build: ./hello-service
+    image: hello-service
+    ports: ["8080:8080"]
+  hello-2:
+    image: hello-service
+    depends_on: [hello-1]
+    ports: ["8081:8080"]

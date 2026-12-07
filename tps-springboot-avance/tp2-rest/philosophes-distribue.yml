@@ -1,0 +1,18 @@
+# TP2 partie 2 : sans superviseur (ordre des fourchettes)
+name: tp
+services:
+  philo-0:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-distribue}}
+    environment: {PHILO_ID: "0", N_PHILOSOPHES: "5", PAIRS: "http://philo-0:8080,http://philo-1:8080,http://philo-2:8080,http://philo-3:8080,http://philo-4:8080", MODE: "${MODE:-ordonne}", PAUSE_MS: "1000", TIMEOUT_MS: "4000"}
+  philo-1:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-distribue}}
+    environment: {PHILO_ID: "1", N_PHILOSOPHES: "5", PAIRS: "http://philo-0:8080,http://philo-1:8080,http://philo-2:8080,http://philo-3:8080,http://philo-4:8080", MODE: "${MODE:-ordonne}", PAUSE_MS: "1000", TIMEOUT_MS: "4000"}
+  philo-2:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-distribue}}
+    environment: {PHILO_ID: "2", N_PHILOSOPHES: "5", PAIRS: "http://philo-0:8080,http://philo-1:8080,http://philo-2:8080,http://philo-3:8080,http://philo-4:8080", MODE: "${MODE:-ordonne}", PAUSE_MS: "1000", TIMEOUT_MS: "4000"}
+  philo-3:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-distribue}}
+    environment: {PHILO_ID: "3", N_PHILOSOPHES: "5", PAIRS: "http://philo-0:8080,http://philo-1:8080,http://philo-2:8080,http://philo-3:8080,http://philo-4:8080", MODE: "${MODE:-ordonne}", PAUSE_MS: "1000", TIMEOUT_MS: "4000"}
+  philo-4:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-distribue}}
+    environment: {PHILO_ID: "4", N_PHILOSOPHES: "5", PAIRS: "http://philo-0:8080,http://philo-1:8080,http://philo-2:8080,http://philo-3:8080,http://philo-4:8080", MODE: "${MODE:-ordonne}", PAUSE_MS: "1000", TIMEOUT_MS: "4000"}

@@ -1,0 +1,5 @@
+# TP2 partie 2 : sans superviseur, ordre naïf
+name: tp
+include:
+  - path: philosophes-distribue.yml
+    env_file: naif.env

@@ -1,0 +1,10 @@
+# TP3 question 1.9 : version centralisée avec Kafka
+name: tp
+include:
+  - docker-compose.yml
+services:
+  philo-central:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/philosophes-centralise}}
+    environment: {KAFKA_BOOTSTRAP: "kafka:19092"}
+    depends_on:
+      kafka: {condition: service_healthy}

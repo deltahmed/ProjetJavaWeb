@@ -1,0 +1,11 @@
+# TP5 : service-client et service-commande
+name: tp
+services:
+  service-client:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp5-resilience4j/service-client}}
+    environment: {CLIENT_DELAY_MS: "${CLIENT_DELAY_MS:-0}"}
+    ports: ["8081:8081"]
+  service-commande:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp5-resilience4j/service-commande}}
+    environment: {CLIENT_URL: "http://service-client:8081"}
+    ports: ["8080:8080"]

@@ -1,0 +1,5 @@
+# TP5 questions 8 et 9 : service-client lent (10 s)
+name: tp
+include:
+  - path: docker-compose.yml
+    env_file: lent.env

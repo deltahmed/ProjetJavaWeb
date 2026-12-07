@@ -1,0 +1,10 @@
+# TP2 partie 1 : deux services REST
+name: tp
+services:
+  produit-service:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/produit-service}}
+    ports: ["8080:8080"]
+  client-service:
+    build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/client-service}}
+    environment: {PRODUIT_URL: "http://produit-service:8080"}
+    ports: ["8081:8081"]
