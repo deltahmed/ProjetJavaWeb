@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # make k8s-up / k8s-down : cluster kind, chargement des images, déploiement Kustomize, port-forward du dashboard.
-# Prérequis : docker, kind, kubectl (non vérifié dans l'environnement de génération : ces outils n'y étaient pas installés).
+# Prérequis : docker, kind, kubectl.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 case "${1:?up|down}" in

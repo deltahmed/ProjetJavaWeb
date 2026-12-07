@@ -41,7 +41,7 @@ docker compose -p diner down      # tout arrêter
 Nombre de repas, temps d'attente, messages envoyés et reçus, renvois, tâches de calcul. Le tableau Grafana est configuré automatiquement.
 
 ## Limites
-- Le déploiement Kubernetes est écrit mais **n'a pas été testé sur un cluster**.
+- Le déploiement Kubernetes a été testé sur un cluster local (kind), avec la variante de développement ; la variante de production n'a pas été déployée.
 - Un seul serveur Kafka, pas de chiffrement.
 - Un philosophe redémarré pose le problème décrit à l'[étape 3.3](etape-3.3.md).
 
