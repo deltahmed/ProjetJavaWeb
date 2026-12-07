@@ -1,9 +1,11 @@
+name: diner
 # Étape 3 : superviseur à paire atomique. VARIANTE = sans-verrou | avec-verrou | avec-verrou-equitable.
 x-philosopher: &philosopher
+  pull_policy: build
   build:
     context: ../
     args:
-      MODULE: etape-03-section-critique/philosopher-service
+      MODULE: etape-3-section-critique/philosopher-service
   depends_on:
     monitor: {condition: service_healthy}
     supervisor: {condition: service_healthy}
@@ -20,6 +22,7 @@ x-philosopher: &philosopher
 
 services:
   monitor:
+    pull_policy: build
     build: {context: ../, args: {MODULE: commun/monitor-service}}
     environment:
       ETAPE: "Étape 3 — section critique"
@@ -27,7 +30,8 @@ services:
     ports: ["8080:8080"]
 
   supervisor:
-    build: {context: ../, args: {MODULE: etape-03-section-critique/supervisor-service}}
+    pull_policy: build
+    build: {context: ../, args: {MODULE: etape-3-section-critique/supervisor-service}}
     environment:
       SPRING_PROFILES_ACTIVE: ${VARIANTE:-avec-verrou}
       RACE_WINDOW_MS: ${RACE_WINDOW_MS:-5}

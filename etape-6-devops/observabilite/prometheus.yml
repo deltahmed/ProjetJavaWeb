@@ -9,7 +9,3 @@ scrape_configs:
     metrics_path: /actuator/prometheus
     static_configs:
       - targets: ['monitor:8080']
-  - job_name: graph
-    metrics_path: /actuator/prometheus
-    static_configs:
-      - targets: ['master:8080', 'worker-1:8080', 'worker-2:8080', 'worker-3:8080']

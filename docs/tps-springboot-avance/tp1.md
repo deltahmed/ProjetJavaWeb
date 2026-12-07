@@ -1,6 +1,6 @@
 # TP1 : instances d'un service et Docker
 
-Sujet : [sujet-tp1.pdf](../../tps/tp1-docker/sujet-tp1.pdf). Code : `tps/tp1-docker/hello-service`.
+Sujet : [sujet-tp1.pdf](../../tps-springboot-avance/tp1-docker/sujet-tp1.pdf). Code : `tps-springboot-avance/tp1-docker/hello-service`.
 
 ## Lancer
 ```bash
@@ -39,7 +39,7 @@ make down
 
 ## Les commandes à la main (sections 1 à 5 du sujet)
 ```bash
-cd tps/tp1-docker/hello-service
+cd tps-springboot-avance/tp1-docker/hello-service
 mvn spring-boot:run                                                  # Java 17 et Maven requis
 mvn spring-boot:run -Dspring-boot.run.arguments="--server.port=8081"
 docker build -t hello-service .

@@ -26,7 +26,7 @@
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
     </dependency>
-    <!-- Kafka : optionnel, chargé seulement si KafkaEventPublisher est utilisé (étape 8) -->
+    <!-- Kafka : optionnel, chargé seulement si KafkaEventPublisher est utilisé (étape 6) -->
     <dependency>
       <groupId>org.apache.kafka</groupId>
       <artifactId>kafka-clients</artifactId>

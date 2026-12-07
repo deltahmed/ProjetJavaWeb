@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4.web;
+package fr.projet.philo.etape33.web;
 
 import java.util.concurrent.ThreadLocalRandom;
 import org.springframework.stereotype.Component;

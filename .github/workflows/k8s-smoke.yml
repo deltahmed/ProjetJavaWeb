@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['etape-08-devops/**', 'Dockerfile']
+    paths: ['etape-6-devops/**', 'Dockerfile']
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -14,14 +14,14 @@ jobs:
           cluster_name: diner
       - name: Construire et charger les images dans kind
         run: |
-          for m in "monitor:commun/monitor-service" "philosopher:etape-08-devops/philosopher-service"; do
+          for m in "monitor:commun/monitor-service" "philosopher:etape-6-devops/philosopher-service"; do
             name=${m%%:*}; path=${m##*:}
             docker build --build-arg MODULE=$path -t diner-$name:ci .
             kind load docker-image diner-$name:ci --name diner
           done
       - name: Déployer
         run: |
-          kubectl apply -k etape-08-devops/k8s/overlays/dev
+          kubectl apply -k etape-6-devops/k8s/overlays/dev
           kubectl -n diner rollout status deploy/monitor --timeout=180s
           kubectl -n diner rollout status statefulset/philosopher --timeout=240s
       - name: Smoke test (le dashboard répond et des repas ont lieu)

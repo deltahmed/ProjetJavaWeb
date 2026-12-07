@@ -14,3 +14,4 @@ data:
   MONITOR_URL: "http://monitor:8080"
   # Découverte des pairs : DNS stable du Service headless « philosopher » (philosopher-N.philosopher)
   PEERS: "http://philosopher-0.philosopher:8080,http://philosopher-1.philosopher:8080,http://philosopher-2.philosopher:8080,http://philosopher-3.philosopher:8080,http://philosopher-4.philosopher:8080"
+  MASTER_URL: "http://philosopher-0.philosopher:8080"

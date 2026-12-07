@@ -4,3 +4,5 @@ target/
 *.iml
 *.log
 logs/
+.m2-bench/
+.jqwik-database

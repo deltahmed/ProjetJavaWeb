@@ -1,7 +1,7 @@
-package fr.projet.philo.etape7.worker;
+package fr.projet.philo.etape5.worker;
 
-import fr.projet.philo.etape7.Task;
-import fr.projet.philo.etape7.TaskResult;
+import fr.projet.philo.etape5.Task;
+import fr.projet.philo.etape5.TaskResult;
 import java.util.Arrays;
 
 /** Calcul PUR d'une tâche (sans réseau ni état) : testable seul, identique sur tous les workers. */

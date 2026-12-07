@@ -1,7 +1,7 @@
-package fr.projet.philo.etape7.worker;
+package fr.projet.philo.etape5.worker;
 
-import fr.projet.philo.etape7.Task;
-import fr.projet.philo.etape7.TaskResult;
+import fr.projet.philo.etape5.Task;
+import fr.projet.philo.etape5.TaskResult;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.beans.factory.annotation.Value;
@@ -56,7 +56,7 @@ public class WorkerController {
         return state();
     }
 
-    @GetMapping("/api/state")
+    @GetMapping("/api/worker")
     public Map<String, Object> state() {
         return Map.of("workerId", workerId, "delayMs", delayMs, "failing", failing, "tasksDone", done.get());
     }

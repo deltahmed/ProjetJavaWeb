@@ -8,9 +8,9 @@
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
-  <artifactId>etape7-graph-compute</artifactId>
-  <name>etape7-graph-compute</name>
-  <description>Étape 7 : calcul de graphe Master-Worker</description>
+  <artifactId>etape5-graph-compute</artifactId>
+  <name>etape5-graph-compute</name>
+  <description>Étape 5 : calcul de graphe Master-Worker</description>
 
   <dependencies>
     <dependency>

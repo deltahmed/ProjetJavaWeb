@@ -1,4 +1,4 @@
-package fr.projet.philo.etape8.protocol;
+package fr.projet.philo.etape6.protocol;
 
 import java.util.Map;
 import java.util.Set;

@@ -4,18 +4,21 @@ include:
   - docker-compose.yml
 services:
   commandes:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/commandes}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092"}
     ports: ["8082:8082"]
     depends_on:
       kafka: {condition: service_healthy}
   clients:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/clients}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092"}
     ports: ["8083:8083"]
     depends_on:
       kafka: {condition: service_healthy}
   statistiques:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/statistiques}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092"}
     ports: ["8084:8084"]

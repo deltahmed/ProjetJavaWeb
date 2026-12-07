@@ -1,4 +1,4 @@
-package fr.projet.philo.etape6;
+package fr.projet.philo.etape4;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

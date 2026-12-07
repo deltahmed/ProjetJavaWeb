@@ -2,29 +2,35 @@
 name: tp
 services:
   superviseur:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/superviseur-service}}
     ports: ["8080:8080"]
   philosophe-0:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-service}}
     environment: {PHILO_ID: "0", SUPERVISEUR_URL: "http://superviseur:8080"}
     depends_on: [superviseur]
     restart: on-failure
   philosophe-1:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-service}}
     environment: {PHILO_ID: "1", SUPERVISEUR_URL: "http://superviseur:8080"}
     depends_on: [superviseur]
     restart: on-failure
   philosophe-2:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-service}}
     environment: {PHILO_ID: "2", SUPERVISEUR_URL: "http://superviseur:8080"}
     depends_on: [superviseur]
     restart: on-failure
   philosophe-3:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-service}}
     environment: {PHILO_ID: "3", SUPERVISEUR_URL: "http://superviseur:8080"}
     depends_on: [superviseur]
     restart: on-failure
   philosophe-4:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp2-rest/philosophe-service}}
     environment: {PHILO_ID: "4", SUPERVISEUR_URL: "http://superviseur:8080"}
     depends_on: [superviseur]

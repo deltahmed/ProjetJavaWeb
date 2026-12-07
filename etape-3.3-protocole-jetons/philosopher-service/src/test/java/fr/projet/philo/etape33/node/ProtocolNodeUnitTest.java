@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4.node;
+package fr.projet.philo.etape33.node;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
@@ -12,8 +12,8 @@ import fr.projet.philo.commun.EventEmitter;
 import fr.projet.philo.commun.EventType;
 import fr.projet.philo.commun.LamportClock;
 import fr.projet.philo.commun.PhilosopherEvent;
-import fr.projet.philo.etape4.protocol.AttributionStrategy;
-import fr.projet.philo.etape4.protocol.Message;
+import fr.projet.philo.etape33.protocol.AttributionStrategy;
+import fr.projet.philo.etape33.protocol.Message;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.List;

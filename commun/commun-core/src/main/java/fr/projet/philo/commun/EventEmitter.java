@@ -35,7 +35,7 @@ public class EventEmitter {
         return emit(type, List.of(), Map.of());
     }
 
-    /** Réception d'un message portant les horloges d'un pair (étape 4) : met à jour Lamport ET le vecteur. */
+    /** Réception d'un message portant les horloges d'un pair (étape 3.3) : met à jour Lamport ET le vecteur. */
     public void onReceive(long remoteLamport, Map<String, Long> remoteVector) {
         lamport.onReceive(remoteLamport);
         vector.onReceive(philosopherId, remoteVector == null ? Map.of() : remoteVector);

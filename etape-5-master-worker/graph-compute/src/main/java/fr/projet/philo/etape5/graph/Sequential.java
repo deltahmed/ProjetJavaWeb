@@ -1,4 +1,4 @@
-package fr.projet.philo.etape7.graph;
+package fr.projet.philo.etape5.graph;
 
 import java.util.ArrayDeque;
 import java.util.Arrays;

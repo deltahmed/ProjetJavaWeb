@@ -1,10 +1,10 @@
-package fr.projet.philo.etape7.master;
+package fr.projet.philo.etape5.master;
 
-import fr.projet.philo.etape7.Task;
-import fr.projet.philo.etape7.TaskResult;
-import fr.projet.philo.etape7.graph.Graph;
-import fr.projet.philo.etape7.graph.GraphSpec;
-import fr.projet.philo.etape7.graph.Partitioner;
+import fr.projet.philo.etape5.Task;
+import fr.projet.philo.etape5.TaskResult;
+import fr.projet.philo.etape5.graph.Graph;
+import fr.projet.philo.etape5.graph.GraphSpec;
+import fr.projet.philo.etape5.graph.Partitioner;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;

@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
  * demande est simplement refusée (le philosophe réessaiera).
  * <p>
  * Limite fondamentale : ce verrou ne vaut que DANS UNE SEULE JVM. Deux répliques du superviseur ont chacune leur
- * verrou et leur table : voir FailleDeuxRepliquesTest. D'où les étapes 4 et 5.
+ * verrou et leur table : voir FailleDeuxRepliquesTest. D'où les étapes 3.3 et 3.4.
  */
 @Component
 @Profile("avec-verrou")

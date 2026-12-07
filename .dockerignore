@@ -3,5 +3,5 @@
 logs/
 docs/
 *.pdf
-PROGRESS.md
-PROMPT.md
+tps-springboot-avance/
+*.md

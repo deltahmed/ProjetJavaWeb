@@ -1,9 +1,11 @@
-# Étape 4 : protocole distribué par jetons. AUCUN superviseur : les philosophes se parlent en HTTP.
+name: diner
+# Étape 3.3 : protocole distribué par jetons. AUCUN superviseur : les philosophes se parlent en HTTP.
 x-philosopher: &philosopher
+  pull_policy: build
   build:
     context: ../
     args:
-      MODULE: etape-04-protocole-jetons/philosopher-service
+      MODULE: etape-3.3-protocole-jetons/philosopher-service
   depends_on:
     monitor: {condition: service_healthy}
   environment: &philo-env
@@ -22,9 +24,10 @@ x-philosopher: &philosopher
 
 services:
   monitor:
+    pull_policy: build
     build: {context: ../, args: {MODULE: commun/monitor-service}}
     environment:
-      ETAPE: "Étape 4 — protocole à jetons"
+      ETAPE: "Étape 3.3 — protocole à jetons"
       VARIANTE: ${STRATEGY:-least-contended}
     ports: ["8080:8080"]
 

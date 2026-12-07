@@ -1,4 +1,4 @@
-package fr.projet.philo.etape8.protocol;
+package fr.projet.philo.etape6.protocol;
 
 /** Tout ce qui peut arriver à un nœud : une entrée du moteur de protocole. */
 public sealed interface Input {

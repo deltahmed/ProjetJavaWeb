@@ -1,6 +1,6 @@
-package fr.projet.philo.etape7.master;
+package fr.projet.philo.etape5.master;
 
-import fr.projet.philo.etape7.graph.GraphSpec;
+import fr.projet.philo.etape5.graph.GraphSpec;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;

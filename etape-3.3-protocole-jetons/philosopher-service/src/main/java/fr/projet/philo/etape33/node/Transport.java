@@ -1,6 +1,6 @@
-package fr.projet.philo.etape4.node;
+package fr.projet.philo.etape33.node;
 
-import fr.projet.philo.etape4.protocol.Message;
+import fr.projet.philo.etape33.protocol.Message;
 
 /**
  * Envoi de messages aux autres philosophes. CONTRAT : les méthodes ne bloquent jamais l'appelant (le moteur de protocole

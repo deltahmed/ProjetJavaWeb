@@ -1,4 +1,4 @@
-package fr.projet.philo.etape7;
+package fr.projet.philo.etape5;
 
 /**
  * Résultat d'une tâche.

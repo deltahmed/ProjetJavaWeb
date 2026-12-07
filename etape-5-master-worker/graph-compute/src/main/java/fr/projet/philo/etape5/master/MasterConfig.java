@@ -1,4 +1,4 @@
-package fr.projet.philo.etape7.master;
+package fr.projet.philo.etape5.master;
 
 import java.time.Clock;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,7 +17,7 @@ public class MasterConfig {
 
     @Bean(destroyMethod = "close")
     @org.springframework.context.annotation.Profile("!kafka")
-    HttpTaskTransport transport(@Value("${graph.task-timeout-ms:10000}") long timeoutMs) {
+    HttpTaskTransport taskTransport(@Value("${graph.task-timeout-ms:10000}") long timeoutMs) {
         return new HttpTaskTransport(timeoutMs);
     }
 
@@ -32,7 +32,7 @@ public class MasterConfig {
     /** Profil kafka : tâches et résultats passent par les topics graph-tasks / graph-results. */
     @Bean(destroyMethod = "close")
     @org.springframework.context.annotation.Profile("kafka")
-    fr.projet.philo.etape7.kafka.KafkaTaskTransport kafkaTransport(@Value("${KAFKA_BOOTSTRAP:localhost:9092}") String bootstrap) {
-        return new fr.projet.philo.etape7.kafka.KafkaTaskTransport(bootstrap);
+    fr.projet.philo.etape5.kafka.KafkaTaskTransport kafkaTransport(@Value("${KAFKA_BOOTSTRAP:localhost:9092}") String bootstrap) {
+        return new fr.projet.philo.etape5.kafka.KafkaTaskTransport(bootstrap);
     }
 }

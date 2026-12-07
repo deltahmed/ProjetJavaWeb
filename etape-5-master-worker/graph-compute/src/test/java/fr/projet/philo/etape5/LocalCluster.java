@@ -1,9 +1,9 @@
-package fr.projet.philo.etape7;
+package fr.projet.philo.etape5;
 
-import fr.projet.philo.etape7.master.JobService;
-import fr.projet.philo.etape7.master.TaskTransport;
-import fr.projet.philo.etape7.master.WorkerRegistry;
-import fr.projet.philo.etape7.worker.WorkerComputation;
+import fr.projet.philo.etape5.master.JobService;
+import fr.projet.philo.etape5.master.TaskTransport;
+import fr.projet.philo.etape5.master.WorkerRegistry;
+import fr.projet.philo.etape5.worker.WorkerComputation;
 import java.time.Clock;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;

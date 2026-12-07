@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4.node;
+package fr.projet.philo.etape33.node;
 
 import fr.projet.philo.commun.Durations;
 import fr.projet.philo.commun.EventEmitter;
@@ -6,9 +6,9 @@ import fr.projet.philo.commun.LamportClock;
 import fr.projet.philo.commun.Philosopher;
 import fr.projet.philo.commun.PhilosopherEvent;
 import fr.projet.philo.commun.Sleeper;
-import fr.projet.philo.etape4.TokenForkAccess;
-import fr.projet.philo.etape4.protocol.AttributionStrategy;
-import fr.projet.philo.etape4.protocol.Message;
+import fr.projet.philo.etape33.TokenForkAccess;
+import fr.projet.philo.etape33.protocol.AttributionStrategy;
+import fr.projet.philo.etape33.protocol.Message;
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;

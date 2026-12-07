@@ -2,6 +2,7 @@
 name: tp
 services:
   hello-1:
+    pull_policy: build
     build: ./hello-service
     image: hello-service
     ports: ["8080:8080"]

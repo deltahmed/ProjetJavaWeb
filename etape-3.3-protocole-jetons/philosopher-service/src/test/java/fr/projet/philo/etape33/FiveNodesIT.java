@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4;
+package fr.projet.philo.etape33;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;

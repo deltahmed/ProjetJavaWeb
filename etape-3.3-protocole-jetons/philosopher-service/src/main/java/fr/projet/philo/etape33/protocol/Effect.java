@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4.protocol;
+package fr.projet.philo.etape33.protocol;
 
 /**
  * Ce que le moteur DEMANDE à son environnement de faire. Le moteur ne fait jamais d'entrée-sortie lui-même :

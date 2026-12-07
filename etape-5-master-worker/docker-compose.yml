@@ -1,54 +1,59 @@
-# Étape 7 : Master-Worker sur un graphe. Master 8100, workers 8101 et suivants. Le moniteur commun est aussi lancé (8080).
-x-worker: &worker
+name: diner
+# Étape 5 : cinq philosophes. philosopher-0 est le Master (port 8081), les quatre autres sont Workers.
+x-philosopher: &philosopher
+  pull_policy: build
   build:
     context: ../
     args:
-      MODULE: etape-07-master-worker/graph-compute
+      MODULE: etape-5-master-worker/philosopher-service
   depends_on:
-    master: {condition: service_healthy}
+    monitor: {condition: service_healthy}
+  environment: &philo-env
+    MONITOR_URL: http://monitor:8080
+    MASTER_URL: http://philosopher-0:8080
+    TASK_TIMEOUT_MS: ${TASK_TIMEOUT_MS:-10000}
+    SPECULATIVE_AFTER_MS: ${SPECULATIVE_AFTER_MS:-4000}
+    PEERS: http://philosopher-0:8080,http://philosopher-1:8080,http://philosopher-2:8080,http://philosopher-3:8080,http://philosopher-4:8080
+    N_PHILOSOPHES: ${N_PHILOSOPHES:-5}
+    STRATEGY: ${STRATEGY:-least-contended}
+    SEED: ${SEED:-42}
+    THINK_MIN_MS: ${THINK_MIN_MS:-500}
+    THINK_MAX_MS: ${THINK_MAX_MS:-2000}
+    EAT_MIN_MS: ${EAT_MIN_MS:-500}
+    EAT_MAX_MS: ${EAT_MAX_MS:-1500}
+    RETRANSMIT_MS: ${RETRANSMIT_MS:-2000}
+    MAX_RETRIES: ${MAX_RETRIES:-5}
   restart: unless-stopped
 
 services:
   monitor:
+    pull_policy: build
     build: {context: ../, args: {MODULE: commun/monitor-service}}
     environment:
-      ETAPE: "Étape 7 — Master-Worker"
+      ETAPE: "Étape 5 — Master-Worker"
     ports: ["8080:8080"]
 
-  master:
-    build:
-      context: ../
-      args:
-        MODULE: etape-07-master-worker/graph-compute
-    environment:
-      ROLE: MASTER
-      TASK_TIMEOUT_MS: ${TASK_TIMEOUT_MS:-10000}
-      SPECULATIVE_AFTER_MS: ${SPECULATIVE_AFTER_MS:-4000}
-    ports: ["8100:8080"]
+  philosopher-0:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P0, ROLE: MASTER, WORKER_ID: P0, SELF_URL: "http://philosopher-0:8080"}
+    ports: ["8081:8080"]
 
-  worker-1:
-    <<: *worker
-    environment:
-      ROLE: WORKER
-      WORKER_ID: w1
-      SELF_URL: http://worker-1:8080
-      MASTER_URL: http://master:8080
-    ports: ["8101:8080"]
+  philosopher-1:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P1, ROLE: WORKER, WORKER_ID: P1, SELF_URL: "http://philosopher-1:8080"}
+    ports: ["8082:8080"]
 
-  worker-2:
-    <<: *worker
-    environment:
-      ROLE: WORKER
-      WORKER_ID: w2
-      SELF_URL: http://worker-2:8080
-      MASTER_URL: http://master:8080
-    ports: ["8102:8080"]
+  philosopher-2:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P2, ROLE: WORKER, WORKER_ID: P2, SELF_URL: "http://philosopher-2:8080"}
+    ports: ["8083:8080"]
 
-  worker-3:
-    <<: *worker
-    environment:
-      ROLE: WORKER
-      WORKER_ID: w3
-      SELF_URL: http://worker-3:8080
-      MASTER_URL: http://master:8080
-    ports: ["8103:8080"]
+  philosopher-3:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P3, ROLE: WORKER, WORKER_ID: P3, SELF_URL: "http://philosopher-3:8080"}
+    ports: ["8084:8080"]
+
+  philosopher-4:
+    <<: *philosopher
+    environment: {<<: *philo-env, PHILO_ID: P4, ROLE: WORKER, WORKER_ID: P4, SELF_URL: "http://philosopher-4:8080"}
+    ports: ["8085:8080"]

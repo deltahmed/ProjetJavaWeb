@@ -1,4 +1,4 @@
-package fr.projet.philo.etape7;
+package fr.projet.philo.etape5;
 
 /**
  * Tâche envoyée à un worker : {@code {jobId, taskId, attempt, partition}} (partition au format CSR : le sommet

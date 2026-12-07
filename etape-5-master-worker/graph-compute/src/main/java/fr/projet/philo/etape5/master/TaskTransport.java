@@ -1,11 +1,11 @@
-package fr.projet.philo.etape7.master;
+package fr.projet.philo.etape5.master;
 
-import fr.projet.philo.etape7.Task;
-import fr.projet.philo.etape7.TaskResult;
+import fr.projet.philo.etape5.Task;
+import fr.projet.philo.etape5.TaskResult;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Comment une tâche part vers un worker. HTTP ici (étape 7) ; Kafka à l'étape 8 (topics graph-tasks / graph-results,
+ * Comment une tâche part vers un worker. HTTP ici (étape 5) ; Kafka à l'étape 6 (topics graph-tasks / graph-results,
  * le groupe de consommateurs choisit le worker : le paramètre {@code worker} est alors ignoré).
  */
 public interface TaskTransport {

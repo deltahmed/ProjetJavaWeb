@@ -1,4 +1,4 @@
-package fr.projet.philo.etape7.master;
+package fr.projet.philo.etape5.master;
 
 import java.time.Clock;
 import java.util.ArrayList;
@@ -39,7 +39,7 @@ public class WorkerRegistry {
 
     public void heartbeat(String id, String url) {
         workers.compute(id, (k, e) -> {
-            if (e == null) {
+            if (e == null || !e.url.equals(url)) {
                 return new Entry(url, clock.millis());
             }
             e.lastSeen = clock.millis();

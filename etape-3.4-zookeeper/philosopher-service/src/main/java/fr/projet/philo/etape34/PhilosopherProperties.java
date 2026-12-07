@@ -1,10 +1,10 @@
-package fr.projet.philo.etape5;
+package fr.projet.philo.etape34;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
  * @param zkConnect     ensemble ZooKeeper : zk1:2181,zk2:2181,zk3:2181
- * @param strategy      ring | random | least-contended (même règle qu'à l'étape 4 : comparaison honnête)
+ * @param strategy      ring | random | least-contended (même règle qu'à l'étape 3.3 : comparaison honnête)
  * @param lockMode      ordered (un InterProcessMutex par fourchette, ordre croissant) | multi (InterProcessMultiLock)
  * @param lockTimeoutMs délai d'une tentative d'acquisition ; échec ⇒ attente avec backoff puis nouvel essai
  */

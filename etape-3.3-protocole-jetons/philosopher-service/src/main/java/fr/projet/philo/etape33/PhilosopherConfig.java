@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4;
+package fr.projet.philo.etape33;
 
 import fr.projet.philo.commun.Durations;
 import fr.projet.philo.commun.EventEmitter;
@@ -6,9 +6,9 @@ import fr.projet.philo.commun.HttpEventPublisher;
 import fr.projet.philo.commun.LamportClock;
 import fr.projet.philo.commun.Philosopher;
 import fr.projet.philo.commun.Sleeper;
-import fr.projet.philo.etape4.node.HttpTransport;
-import fr.projet.philo.etape4.node.ProtocolNode;
-import fr.projet.philo.etape4.protocol.AttributionStrategy;
+import fr.projet.philo.etape33.node.HttpTransport;
+import fr.projet.philo.etape33.node.ProtocolNode;
+import fr.projet.philo.etape33.protocol.AttributionStrategy;
 import java.time.Clock;
 import java.util.random.RandomGenerator;
 import org.springframework.context.annotation.Bean;

@@ -5,8 +5,8 @@ resources:
   - kafka.yaml
   - zookeeper.yaml
 images:
-  - {name: diner-monitor, newName: ghcr.io/OWNER/diner-monitor, newTag: latest}
-  - {name: diner-philosopher, newName: ghcr.io/OWNER/diner-etape8-philosopher, newTag: latest}
+  - {name: diner-monitor, newName: ghcr.io/deltahmed/diner-monitor, newTag: v1}
+  - {name: diner-philosopher, newName: ghcr.io/deltahmed/diner-etape6-philosopher, newTag: v1}
 configMapGenerator:
   - name: diner-config
     behavior: merge

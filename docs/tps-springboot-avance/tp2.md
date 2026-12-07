@@ -1,6 +1,6 @@
 # TP2 : faire communiquer des services en REST
 
-Sujet : [sujet-tp2.pdf](../../tps/tp2-rest/sujet-tp2.pdf). Code : `tps/tp2-rest`.
+Sujet : [sujet-tp2.pdf](../../tps-springboot-avance/tp2-rest/sujet-tp2.pdf). Code : `tps-springboot-avance/tp2-rest`.
 
 ## Lancer
 ```bash

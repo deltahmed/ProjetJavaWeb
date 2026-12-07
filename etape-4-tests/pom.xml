@@ -8,9 +8,9 @@
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
-  <artifactId>etape6-tests</artifactId>
-  <name>etape6-tests</name>
-  <description>Étape 6 : campagne transverse (analyse de traces, résilience, couverture agrégée)</description>
+  <artifactId>etape4-tests</artifactId>
+  <name>etape4-tests</name>
+  <description>Étape 4 : campagne transverse (analyse de traces, résilience, couverture agrégée)</description>
 
   <dependencies>
     <dependency><groupId>fr.projet.philo</groupId><artifactId>commun-core</artifactId></dependency>
@@ -18,7 +18,7 @@
     <dependency><groupId>fr.projet.philo</groupId><artifactId>etape1-philosopher-service</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>fr.projet.philo</groupId><artifactId>etape2-supervisor-service</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>fr.projet.philo</groupId><artifactId>etape3-supervisor-service</artifactId><version>${project.version}</version></dependency>
-    <dependency><groupId>fr.projet.philo</groupId><artifactId>etape4-philosopher-service</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>fr.projet.philo</groupId><artifactId>etape33-philosopher-service</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
     <dependency><groupId>org.awaitility</groupId><artifactId>awaitility</artifactId><scope>test</scope></dependency>

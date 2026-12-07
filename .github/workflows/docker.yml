@@ -12,10 +12,10 @@ jobs:
       matrix:
         module:
           - { name: monitor, path: commun/monitor-service }
-          - { name: etape4-philosopher, path: etape-04-protocole-jetons/philosopher-service }
-          - { name: etape5-philosopher, path: etape-05-zookeeper/philosopher-service }
-          - { name: graph-compute, path: etape-07-master-worker/graph-compute }
-          - { name: etape8-philosopher, path: etape-08-devops/philosopher-service }
+          - { name: etape33-philosopher, path: etape-3.3-protocole-jetons/philosopher-service }
+          - { name: etape34-philosopher, path: etape-3.4-zookeeper/philosopher-service }
+          - { name: graph-compute, path: etape-5-master-worker/graph-compute }
+          - { name: etape6-philosopher, path: etape-6-devops/philosopher-service }
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3

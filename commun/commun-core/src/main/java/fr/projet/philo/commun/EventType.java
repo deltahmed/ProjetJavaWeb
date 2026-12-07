@@ -2,7 +2,7 @@ package fr.projet.philo.commun;
 
 /**
  * Types d'événements. Imposés par le sujet : HUNGRY, EATING, DONE. Les autres sont des ajouts d'observabilité
- * (voir docs/decisions.md) : ils permettent au moniteur de dessiner qui détient quoi et de détecter l'interblocage.
+ * (voir docs/etape-1.md) : ils permettent au moniteur de dessiner qui détient quoi et de détecter l'interblocage.
  */
 public enum EventType {
     // --- imposés par le sujet ---

@@ -1,9 +1,8 @@
-package fr.projet.philo.etape5;
+package fr.projet.philo.etape34;
 
 import fr.projet.philo.commun.EventEmitter;
 import fr.projet.philo.commun.EventType;
 import fr.projet.philo.commun.ForkAccess;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +23,7 @@ import org.apache.curator.framework.state.ConnectionStateListener;
  *   <li>mécanisme : chaque tentative crée un znode ÉPHÉMÈRE SÉQUENTIEL sous le chemin ; le plus petit numéro détient le
  *       verrou, les autres surveillent UNIQUEMENT leur prédécesseur (pas d'effet de troupeau) ⇒ file FIFO, équité ;</li>
  *   <li>panne : znode éphémère lié à la SESSION ; si le philosophe tombe, la session expire et ZooKeeper supprime son znode :
- *       les fourchettes sont libérées automatiquement (contrairement aux étapes 2 et 4) ;</li>
+ *       les fourchettes sont libérées automatiquement (contrairement aux étapes 2 et 3.3) ;</li>
  *   <li>anti-interblocage : acquisition dans l'ORDRE CROISSANT des indices (hiérarchie des ressources) ;</li>
  *   <li>piège : session expirée pendant le repas ⇒ on croit détenir un verrou perdu. {@link ConnectionStateListener} détecte
  *       SUSPENDED/LOST ; le JETON DE CLÔTURE (numéro séquentiel du znode, croissant) permettrait à une ressource protégée
@@ -120,9 +119,9 @@ public class ZkForkAccess implements ForkAccess, ConnectionStateListener {
     /** Numéro séquentiel du znode détenteur : croissant à chaque attribution de la fourchette = jeton de clôture. */
     long fencingToken(int fork) {
         try {
-            List<String> nodes = new ArrayList<>(mutexes.get(fork).getParticipantNodes());
-            nodes.sort(null);                                      // ordre par numéro séquentiel
-            String first = nodes.get(0);
+            // Curator renvoie les participants déjà triés par numéro séquentiel : le premier détient le verrou.
+            // Ne pas retrier par nom : les noms commencent par un identifiant aléatoire.
+            String first = mutexes.get(fork).getParticipantNodes().iterator().next();
             return Long.parseLong(first.substring(first.length() - 10));
         } catch (Exception e) {
             return -1;
@@ -164,6 +163,7 @@ public class ZkForkAccess implements ForkAccess, ConnectionStateListener {
             emitter.emit(EventType.ERROR, held, Map.of("cause", "connexion ZooKeeper " + state
                     + " : les verrous détenus ne sont plus garantis"));
         } else if (state == ConnectionState.RECONNECTED) {
+            sessionLost.set(false);
             emitter.emit(EventType.RETRY, held, Map.of("cause", "connexion ZooKeeper rétablie"));
         }
     }

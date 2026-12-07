@@ -1,10 +1,10 @@
-package fr.projet.philo.etape4.node;
+package fr.projet.philo.etape33.node;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import fr.projet.philo.commun.InvariantChecker;
-import fr.projet.philo.etape4.protocol.AttributionStrategy;
+import fr.projet.philo.etape33.protocol.AttributionStrategy;
 import java.time.Duration;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Tag;
@@ -61,7 +61,7 @@ class ProtocolNodeClusterTest {
     }
 
     /**
-     * LIMITE ASSUMÉE (docs/protocole.md §9) : si un nœud qui DÉTIENT un jeton tombe pour de bon, ce jeton est perdu et
+     * LIMITE ASSUMÉE (docs/etape-3.3.md, « Limites ») : si un nœud qui DÉTIENT un jeton tombe pour de bon, ce jeton est perdu et
      * ses demandeurs attendent indéfiniment — la sûreté tient, la vivacité non. Test nommé « Limite » : il montre la limite.
      */
     @Test

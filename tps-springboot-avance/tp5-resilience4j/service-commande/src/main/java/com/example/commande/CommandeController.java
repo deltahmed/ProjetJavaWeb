@@ -16,7 +16,7 @@ import java.util.concurrent.Executors;
  * Version FINALE du TP (sections 5 a 10 combinees).
  *
  * Les etapes intermediaires du TP (version sans protection, fallback seul, retry seul...) sont
- * expliquees dans docs/tps/tp5.md.
+ * expliquees dans docs/tps-springboot-avance/tp5.md.
  *
  * Ordre des aspects Resilience4j (de l'exterieur vers l'interieur) :
  *   Retry ( CircuitBreaker ( TimeLimiter ( appel HTTP ) ) )

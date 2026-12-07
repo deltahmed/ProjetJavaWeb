@@ -98,7 +98,12 @@ function renderStats(s) {
   const max = Math.max(1, ...Object.values(s.mealsByPhilosopher));
   $('meals').replaceChildren(...Object.entries(s.mealsByPhilosopher).map(([id, m]) => {
     const d = document.createElement('div');
-    d.innerHTML = `<small>${id} : ${m}</small><div class="bar" style="width:${(100 * m) / max}%"></div>`;
+    const label = document.createElement('small');
+    label.textContent = `${id} : ${m}`;           // textContent : l'identifiant vient du réseau, jamais d'HTML
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.width = `${(100 * m) / max}%`;
+    d.append(label, bar);
     return d;
   }));
 }

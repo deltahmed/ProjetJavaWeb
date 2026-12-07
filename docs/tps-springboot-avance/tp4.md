@@ -1,6 +1,6 @@
 # TP4 : l'annuaire de services Eureka
 
-Sujet : [sujet-tp4.pdf](../../tps/tp4-eureka/sujet-tp4.pdf). Code : `tps/tp4-eureka`.
+Sujet : [sujet-tp4.pdf](../../tps-springboot-avance/tp4-eureka/sujet-tp4.pdf). Code : `tps-springboot-avance/tp4-eureka`.
 
 ## Lancer
 ```bash

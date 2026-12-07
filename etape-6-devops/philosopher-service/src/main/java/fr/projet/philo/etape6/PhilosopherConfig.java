@@ -1,4 +1,4 @@
-package fr.projet.philo.etape8;
+package fr.projet.philo.etape6;
 
 import fr.projet.philo.commun.Durations;
 import fr.projet.philo.commun.EventEmitter;
@@ -9,9 +9,9 @@ import io.micrometer.core.instrument.MeterRegistry;
 import fr.projet.philo.commun.LamportClock;
 import fr.projet.philo.commun.Philosopher;
 import fr.projet.philo.commun.Sleeper;
-import fr.projet.philo.etape8.node.HttpTransport;
-import fr.projet.philo.etape8.node.ProtocolNode;
-import fr.projet.philo.etape8.protocol.AttributionStrategy;
+import fr.projet.philo.etape6.node.HttpTransport;
+import fr.projet.philo.etape6.node.ProtocolNode;
+import fr.projet.philo.etape6.protocol.AttributionStrategy;
 import java.time.Clock;
 import java.util.random.RandomGenerator;
 import org.springframework.context.annotation.Bean;
@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class PhilosopherConfig {
 
-    /** Événements vers le moniteur : HTTP (étapes 1-7) ou Kafka (étape 8), derrière la même interface EventPublisher. */
+    /** Événements vers le moniteur : HTTP (étapes 1-5) ou Kafka (étape 6), derrière la même interface EventPublisher. */
     @Bean(destroyMethod = "close")
     AutoCloseable rawPublisher(PhilosopherProperties p) {
         return "kafka".equals(p.events()) ? new KafkaEventPublisher(p.kafkaBootstrap())

@@ -1,8 +1,8 @@
-package fr.projet.philo.etape7.kafka;
+package fr.projet.philo.etape5.kafka;
 
-import fr.projet.philo.etape7.Task;
-import fr.projet.philo.etape7.TaskResult;
-import fr.projet.philo.etape7.worker.WorkerComputation;
+import fr.projet.philo.etape5.Task;
+import fr.projet.philo.etape5.TaskResult;
+import fr.projet.philo.etape5.worker.WorkerComputation;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -70,12 +70,18 @@ public class KafkaWorkerListener implements DisposableBean {
             consumer.subscribe(List.of(KafkaTaskTransport.TASKS));
             while (running) {
                 for (ConsumerRecord<String, String> record : consumer.poll(Duration.ofMillis(500))) {
-                    Task task = mapper.readValue(record.value(), Task.class);
-                    TaskResult result = WorkerComputation.run(task, workerId);
-                    producer.send(new ProducerRecord<>(KafkaTaskTransport.RESULTS, record.key(), mapper.writeValueAsString(result)))
-                            .get();                    // le résultat est durable AVANT de valider l'offset
-                    consumer.commitSync();             // validation après traitement : au moins une fois
-                    registry.counter("graph.tasks", "status", "done").increment();
+                    try {
+                        Task task = mapper.readValue(record.value(), Task.class);
+                        TaskResult result = WorkerComputation.run(task, workerId);
+                        producer.send(new ProducerRecord<>(KafkaTaskTransport.RESULTS, record.key(), mapper.writeValueAsString(result)))
+                                .get();                    // le résultat est durable AVANT de valider l'offset
+                        consumer.commitSync();             // validation après traitement : au moins une fois
+                        registry.counter("graph.tasks", "status", "done").increment();
+                    } catch (RuntimeException | java.util.concurrent.ExecutionException ex) {
+                        // une tâche en erreur ne doit pas arrêter le worker : le master la relancera à l'expiration du délai
+                        registry.counter("graph.tasks", "status", "failed").increment();
+                        log.error("tâche {} en échec : {}", record.key(), ex.toString());
+                    }
                 }
             }
         } catch (Exception e) {

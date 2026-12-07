@@ -1,10 +1,10 @@
-package fr.projet.philo.etape7;
+package fr.projet.philo.etape5;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import fr.projet.philo.etape7.graph.Graph;
-import fr.projet.philo.etape7.graph.GraphGenerator;
-import fr.projet.philo.etape7.graph.Sequential;
+import fr.projet.philo.etape5.graph.Graph;
+import fr.projet.philo.etape5.graph.GraphGenerator;
+import fr.projet.philo.etape5.graph.Sequential;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Random;

@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4;
+package fr.projet.philo.etape33;
 
 import fr.projet.philo.commun.Philosopher;
 import org.springframework.beans.factory.DisposableBean;

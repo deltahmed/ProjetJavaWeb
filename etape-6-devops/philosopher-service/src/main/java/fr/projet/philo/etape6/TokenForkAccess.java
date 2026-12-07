@@ -1,7 +1,7 @@
-package fr.projet.philo.etape8;
+package fr.projet.philo.etape6;
 
 import fr.projet.philo.commun.ForkAccess;
-import fr.projet.philo.etape8.node.ProtocolNode;
+import fr.projet.philo.etape6.node.ProtocolNode;
 import java.util.List;
 
 /** ÉTAPE 4 : les fourchettes s'obtiennent par le protocole de jetons, sans aucun superviseur central. */

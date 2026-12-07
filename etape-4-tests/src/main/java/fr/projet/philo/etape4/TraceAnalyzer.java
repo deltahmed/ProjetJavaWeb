@@ -1,4 +1,4 @@
-package fr.projet.philo.etape6;
+package fr.projet.philo.etape4;
 
 import fr.projet.philo.commun.EventType;
 import fr.projet.philo.commun.InvariantChecker;
@@ -15,7 +15,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Analyse hors ligne d'une trace (GET /api/trace.json) : violations de sûreté, temps d'attente, équité, messages par repas.
- * Usage : {@code java -cp ... fr.projet.philo.etape6.TraceAnalyzer trace.json}
+ * Usage : {@code java -cp ... fr.projet.philo.etape4.TraceAnalyzer trace.json}
  */
 public final class TraceAnalyzer {
 

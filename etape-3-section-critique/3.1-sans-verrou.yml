@@ -1,0 +1,5 @@
+# Étape 3.1 : sans verrou
+name: diner
+include:
+  - path: docker-compose.yml
+    env_file: 3.1-sans-verrou.env

@@ -1,6 +1,6 @@
 # TP5 : résister aux pannes avec Resilience4j
 
-Sujet : [sujet-tp5.pdf](../../tps/tp5-resilience4j/sujet-tp5.pdf). Code : `tps/tp5-resilience4j`.
+Sujet : [sujet-tp5.pdf](../../tps-springboot-avance/tp5-resilience4j/sujet-tp5.pdf). Code : `tps-springboot-avance/tp5-resilience4j`.
 
 ## Lancer
 ```bash

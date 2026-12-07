@@ -1,4 +1,4 @@
-package fr.projet.philo.etape7;
+package fr.projet.philo.etape5;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

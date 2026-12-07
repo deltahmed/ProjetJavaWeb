@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component;
  * indéfiniment, ce qui supprime la famine (voir FailleFamineTest de l'étape 2).
  * <p>
  * Un philosophe en panne ne doit pas bloquer la file : une attente non rafraîchie depuis {@code waiterTtlMs} est oubliée.
- * (Un bail sur les fourchettes détenues reste à faire : étape 5.)
+ * (Un bail sur les fourchettes détenues reste à faire : étape 3.4.)
  */
 @Component
 @Profile("avec-verrou-equitable")

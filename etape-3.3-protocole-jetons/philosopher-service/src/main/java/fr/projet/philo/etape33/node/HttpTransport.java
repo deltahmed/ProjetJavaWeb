@@ -1,6 +1,6 @@
-package fr.projet.philo.etape4.node;
+package fr.projet.philo.etape33.node;
 
-import fr.projet.philo.etape4.protocol.Message;
+import fr.projet.philo.etape33.protocol.Message;
 import io.github.resilience4j.core.IntervalFunction;
 import io.github.resilience4j.retry.Retry;
 import io.github.resilience4j.retry.RetryConfig;

@@ -1,13 +1,13 @@
-package fr.projet.philo.etape4.node;
+package fr.projet.philo.etape33.node;
 
 import fr.projet.philo.commun.EventEmitter;
 import fr.projet.philo.commun.EventType;
-import fr.projet.philo.etape4.protocol.AttributionStrategy;
-import fr.projet.philo.etape4.protocol.Effect;
-import fr.projet.philo.etape4.protocol.Input;
-import fr.projet.philo.etape4.protocol.Message;
-import fr.projet.philo.etape4.protocol.NodeState;
-import fr.projet.philo.etape4.protocol.ProtocolEngine;
+import fr.projet.philo.etape33.protocol.AttributionStrategy;
+import fr.projet.philo.etape33.protocol.Effect;
+import fr.projet.philo.etape33.protocol.Input;
+import fr.projet.philo.etape33.protocol.Message;
+import fr.projet.philo.etape33.protocol.NodeState;
+import fr.projet.philo.etape33.protocol.ProtocolEngine;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;

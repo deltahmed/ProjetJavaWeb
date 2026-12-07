@@ -8,14 +8,19 @@
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
-  <artifactId>etape8-philosopher-service</artifactId>
-  <name>etape8-philosopher-service</name>
-  <description>Étape 8 : DevOps (Kafka, métriques Prometheus, logs JSON, Kubernetes)</description>
+  <artifactId>etape6-philosopher-service</artifactId>
+  <name>etape6-philosopher-service</name>
+  <description>Étape 6 : DevOps (Kafka, métriques Prometheus, logs JSON, Kubernetes)</description>
 
   <dependencies>
     <dependency>
       <groupId>fr.projet.philo</groupId>
       <artifactId>commun-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>fr.projet.philo</groupId>
+      <artifactId>etape5-graph-compute</artifactId>
+      <version>${project.version}</version>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>

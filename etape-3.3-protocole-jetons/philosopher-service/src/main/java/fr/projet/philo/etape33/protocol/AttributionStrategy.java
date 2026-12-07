@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4.protocol;
+package fr.projet.philo.etape33.protocol;
 
 import java.util.ArrayList;
 import java.util.Comparator;

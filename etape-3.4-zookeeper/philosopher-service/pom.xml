@@ -8,9 +8,9 @@
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
-  <artifactId>etape5-philosopher-service</artifactId>
-  <name>etape5-philosopher-service</name>
-  <description>Étape 5 : verrous distribués ZooKeeper (Apache Curator)</description>
+  <artifactId>etape34-philosopher-service</artifactId>
+  <name>etape34-philosopher-service</name>
+  <description>Étape 3.4 : verrous distribués ZooKeeper (Apache Curator)</description>
 
   <dependencies>
     <dependency>

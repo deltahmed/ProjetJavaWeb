@@ -1,6 +1,6 @@
-package fr.projet.philo.etape7.graph;
+package fr.projet.philo.etape5.graph;
 
-import fr.projet.philo.etape7.Task;
+import fr.projet.philo.etape5.Task;
 import java.util.ArrayList;
 import java.util.List;
 

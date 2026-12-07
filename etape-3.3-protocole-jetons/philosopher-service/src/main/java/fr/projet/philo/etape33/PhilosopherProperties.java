@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4;
+package fr.projet.philo.etape33;
 
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;

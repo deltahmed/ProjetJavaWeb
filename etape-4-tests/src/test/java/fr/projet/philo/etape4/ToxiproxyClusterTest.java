@@ -1,4 +1,4 @@
-package fr.projet.philo.etape6;
+package fr.projet.philo.etape4;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
@@ -8,7 +8,7 @@ import eu.rekawek.toxiproxy.ToxiproxyClient;
 import eu.rekawek.toxiproxy.model.ToxicDirection;
 import fr.projet.philo.commun.InvariantChecker;
 import fr.projet.philo.commun.PhilosopherEvent;
-import fr.projet.philo.etape4.PhilosopherApplication;
+import fr.projet.philo.etape33.PhilosopherApplication;
 import fr.projet.philo.monitor.MonitorApplication;
 import fr.projet.philo.monitor.View;
 import java.net.ServerSocket;
@@ -25,10 +25,10 @@ import org.testcontainers.Testcontainers;
 import org.testcontainers.toxiproxy.ToxiproxyContainer;
 
 /**
- * RÉSILIENCE avec TOXIPROXY (conteneur) placé entre les 5 philosophes (étape 4, vrais services HTTP) : latence, bande
+ * RÉSILIENCE avec TOXIPROXY (conteneur) placé entre les 5 philosophes (étape 3.3, vrais services HTTP) : latence, bande
  * passante réduite, coupure totale d'un nœud. Pour chaque scénario : la SÛRETÉ est toujours préservée ; la VIVACITÉ
  * se rétablit après la panne (Awaitility). Cas où elle ne se rétablit pas : un nœud définitivement mort avec un jeton
- * (voir docs/analyse-tests.md).
+ * (voir docs/etape-4.md).
  */
 @Tag("resilience")
 class ToxiproxyClusterTest {

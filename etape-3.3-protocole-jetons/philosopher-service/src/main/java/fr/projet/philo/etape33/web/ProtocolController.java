@@ -1,7 +1,7 @@
-package fr.projet.philo.etape4.web;
+package fr.projet.philo.etape33.web;
 
-import fr.projet.philo.etape4.node.ProtocolNode;
-import fr.projet.philo.etape4.protocol.Message;
+import fr.projet.philo.etape33.node.ProtocolNode;
+import fr.projet.philo.etape33.protocol.Message;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

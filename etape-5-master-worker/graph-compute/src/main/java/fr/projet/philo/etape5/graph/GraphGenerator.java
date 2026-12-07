@@ -1,4 +1,4 @@
-package fr.projet.philo.etape7.graph;
+package fr.projet.philo.etape5.graph;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -29,7 +29,7 @@ public final class GraphGenerator {
     /**
      * Barabási–Albert : attachement préférentiel. Chaque nouveau sommet envoie {@code k} arêtes vers des sommets existants
      * choisis proportionnellement à leur degré ⇒ quelques « hubs » de très fort degré (loi de puissance) : c'est ce qui
-     * crée le déséquilibre de charge étudié dans docs/performances.md.
+     * crée le déséquilibre de charge étudié dans docs/etape-5.md.
      */
     public static Graph barabasiAlbert(int n, int k, RandomGenerator random) {
         List<Graph.Edge> edges = new ArrayList<>();

@@ -1,0 +1,5 @@
+# Étape 3.2 : verrou équitable
+name: diner
+include:
+  - path: docker-compose.yml
+    env_file: 3.2-equitable.env

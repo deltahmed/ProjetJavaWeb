@@ -8,9 +8,9 @@
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
-  <artifactId>etape4-philosopher-service</artifactId>
-  <name>etape4-philosopher-service</name>
-  <description>Étape 4 : protocole distribué par jetons (aucun superviseur)</description>
+  <artifactId>etape33-philosopher-service</artifactId>
+  <name>etape33-philosopher-service</name>
+  <description>Étape 3.3 : protocole distribué par jetons (aucun superviseur)</description>
 
   <dependencies>
     <dependency>

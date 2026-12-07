@@ -1,9 +1,9 @@
-package fr.projet.philo.etape8.protocol;
+package fr.projet.philo.etape6.protocol;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import fr.projet.philo.etape8.protocol.NodeState.Phase;
+import fr.projet.philo.etape6.protocol.NodeState.Phase;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;

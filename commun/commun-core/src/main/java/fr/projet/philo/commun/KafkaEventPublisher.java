@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Publication Kafka (étape 8) sur le topic {@code philosopher-events}. Comme {@link HttpEventPublisher} elle ne bloque
+ * Publication Kafka (étape 6) sur le topic {@code philosopher-events}. Comme {@link HttpEventPublisher} elle ne bloque
  * jamais un philosophe : {@code send} est asynchrone, {@code max.block.ms} est court, et un échec est seulement compté.
  * <p>
  * CLÉ du message = identifiant du philosophe : Kafka ne garantit l'ordre que DANS une partition, et tous les messages de même

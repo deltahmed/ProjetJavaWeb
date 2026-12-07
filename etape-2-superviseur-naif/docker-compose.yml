@@ -1,10 +1,12 @@
+name: diner
 # Étape 2 : superviseur naïf (HashMap non synchronisée) + 5 philosophes naïfs + moniteur.
 # VARIANTE=interblocage (make demo-interblocage) règle les délais pour provoquer l'interblocage en quelques secondes.
 x-philosopher: &philosopher
+  pull_policy: build
   build:
     context: ../
     args:
-      MODULE: etape-02-superviseur-naif/philosopher-service
+      MODULE: etape-2-superviseur-naif/philosopher-service
   depends_on:
     monitor: {condition: service_healthy}
     supervisor: {condition: service_healthy}
@@ -22,6 +24,7 @@ x-philosopher: &philosopher
 
 services:
   monitor:
+    pull_policy: build
     build: {context: ../, args: {MODULE: commun/monitor-service}}
     environment:
       ETAPE: "Étape 2 — superviseur naïf"
@@ -29,7 +32,8 @@ services:
     ports: ["8080:8080"]
 
   supervisor:
-    build: {context: ../, args: {MODULE: etape-02-superviseur-naif/supervisor-service}}
+    pull_policy: build
+    build: {context: ../, args: {MODULE: etape-2-superviseur-naif/supervisor-service}}
     environment:
       RACE_WINDOW_MS: ${RACE_WINDOW_MS:-5}
     ports: ["8090:8080"]

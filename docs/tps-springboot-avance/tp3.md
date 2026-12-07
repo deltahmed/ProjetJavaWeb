@@ -1,6 +1,6 @@
 # TP3 : Kafka
 
-Sujet : [sujet-tp3.pdf](../../tps/tp3-kafka/sujet-tp3.pdf). Code : `tps/tp3-kafka`.
+Sujet : [sujet-tp3.pdf](../../tps-springboot-avance/tp3-kafka/sujet-tp3.pdf). Code : `tps-springboot-avance/tp3-kafka`.
 
 ## Lancer
 ```bash
@@ -35,7 +35,7 @@ Kafka **garde** les messages après lecture, et retient jusqu'où chaque groupe 
 ## Réponses aux questions
 
 ### 1.1 et 1.2 : l'architecture
-`docker-compose.yml` lance Kafka (et une interface web) : `docker compose -f tps/tp3-kafka/docker-compose.yml up -d`, puis `docker ps`.
+`docker-compose.yml` lance Kafka (et une interface web) : `docker compose -f tps-springboot-avance/tp3-kafka/docker-compose.yml up -d`, puis `docker ps`.
 
 ```
 utilisateur --POST /commandes--> commandes --publie--> [topic commandes-creees] --> clients        (groupe clients-group)

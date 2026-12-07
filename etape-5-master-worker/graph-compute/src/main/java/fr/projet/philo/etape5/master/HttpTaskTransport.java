@@ -1,7 +1,7 @@
-package fr.projet.philo.etape7.master;
+package fr.projet.philo.etape5.master;
 
-import fr.projet.philo.etape7.Task;
-import fr.projet.philo.etape7.TaskResult;
+import fr.projet.philo.etape5.Task;
+import fr.projet.philo.etape5.TaskResult;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

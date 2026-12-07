@@ -1,4 +1,4 @@
-package fr.projet.philo.etape4;
+package fr.projet.philo.etape33;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;

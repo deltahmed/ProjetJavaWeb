@@ -1,4 +1,4 @@
-package fr.projet.philo.etape5;
+package fr.projet.philo.etape34;
 
 import fr.projet.philo.commun.Philosopher;
 import java.util.Map;

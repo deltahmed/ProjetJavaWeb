@@ -32,6 +32,13 @@ spec:
           image: diner-philosopher:latest
           imagePullPolicy: IfNotPresent
           ports: [{containerPort: 8080}]
+          # Sujet, section 5 : le philosophe 0 est Master, les autres sont Workers (rôle déduit du nom du pod)
+          command: ["sh", "-c"]
+          args:
+            - >-
+              if [ "$POD_NAME" = philosopher-0 ]; then export ROLE=MASTER; else export ROLE=WORKER; fi;
+              export WORKER_ID="P${POD_NAME##*-}" SELF_URL="http://$POD_NAME.philosopher:8080";
+              exec java -XX:MaxRAMPercentage=75 -jar app.jar
           envFrom:
             - configMapRef: {name: diner-config}
             - secretRef: {name: diner-secret}

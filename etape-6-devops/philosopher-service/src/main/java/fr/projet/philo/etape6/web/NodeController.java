@@ -1,9 +1,9 @@
-package fr.projet.philo.etape8.web;
+package fr.projet.philo.etape6.web;
 
 import fr.projet.philo.commun.Philosopher;
-import fr.projet.philo.etape8.node.HttpTransport;
-import fr.projet.philo.etape8.node.ProtocolNode;
-import fr.projet.philo.etape8.protocol.NodeState;
+import fr.projet.philo.etape6.node.HttpTransport;
+import fr.projet.philo.etape6.node.ProtocolNode;
+import fr.projet.philo.etape6.protocol.NodeState;
 import java.util.Map;
 import java.util.TreeMap;
 import org.springframework.web.bind.annotation.GetMapping;

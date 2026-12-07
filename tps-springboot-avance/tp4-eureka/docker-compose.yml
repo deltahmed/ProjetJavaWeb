@@ -2,14 +2,17 @@
 name: tp
 services:
   eureka-service:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp4-eureka/eureka-service}}
     ports: ["8761:8761"]
   client-8080:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp4-eureka/eureka-client}}
     environment: {EUREKA_URL: "http://eureka-service:8761/eureka/", EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true", SERVER_PORT: "8080"}
     ports: ["8080:8080"]
     depends_on: [eureka-service]
   client-8081:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp4-eureka/eureka-client}}
     environment: {EUREKA_URL: "http://eureka-service:8761/eureka/", EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true", SERVER_PORT: "8081"}
     ports: ["8081:8081"]

@@ -20,16 +20,17 @@
   <modules>
     <module>commun/commun-core</module>
     <module>commun/monitor-service</module>
-    <module>etape-01-philosophes-gates/philosopher-service</module>
-    <module>etape-02-superviseur-naif/supervisor-service</module>
-    <module>etape-02-superviseur-naif/philosopher-service</module>
-    <module>etape-03-section-critique/supervisor-service</module>
-    <module>etape-03-section-critique/philosopher-service</module>
-    <module>etape-04-protocole-jetons/philosopher-service</module>
-    <module>etape-05-zookeeper/philosopher-service</module>
-    <module>etape-06-tests</module>
-    <module>etape-07-master-worker/graph-compute</module>
-    <module>etape-08-devops/philosopher-service</module>
+    <module>etape-1-philosophes-gates/philosopher-service</module>
+    <module>etape-2-superviseur-naif/supervisor-service</module>
+    <module>etape-2-superviseur-naif/philosopher-service</module>
+    <module>etape-3-section-critique/supervisor-service</module>
+    <module>etape-3-section-critique/philosopher-service</module>
+    <module>etape-3.3-protocole-jetons/philosopher-service</module>
+    <module>etape-3.4-zookeeper/philosopher-service</module>
+    <module>etape-4-tests</module>
+    <module>etape-5-master-worker/graph-compute</module>
+    <module>etape-5-master-worker/philosopher-service</module>
+    <module>etape-6-devops/philosopher-service</module>
   </modules>
 
   <properties>

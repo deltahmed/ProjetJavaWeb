@@ -1,0 +1,5 @@
+# Étape 2, réglée pour provoquer l'interblocage
+name: diner
+include:
+  - path: docker-compose.yml
+    env_file: interblocage.env

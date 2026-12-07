@@ -4,6 +4,7 @@ include:
   - docker-compose.yml
 services:
   philo-central:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/philosophes-centralise}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092"}
     depends_on:

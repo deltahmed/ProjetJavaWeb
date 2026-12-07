@@ -1,8 +1,8 @@
-package fr.projet.philo.etape8.protocol;
+package fr.projet.philo.etape6.protocol;
 
-import fr.projet.philo.etape8.protocol.NodeState.Phase;
-import fr.projet.philo.etape8.protocol.NodeState.TokenInfo;
-import fr.projet.philo.etape8.protocol.NodeState.Transit;
+import fr.projet.philo.etape6.protocol.NodeState.Phase;
+import fr.projet.philo.etape6.protocol.NodeState.TokenInfo;
+import fr.projet.philo.etape6.protocol.NodeState.Transit;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -14,7 +14,7 @@ import java.util.Set;
  * CŒUR DU PROTOCOLE : une fonction pure {@code step(état, entrée) → (nouvel état, effets)}.
  * Pas de thread, pas de réseau, pas d'horloge système, pas d'aléatoire : le même état et la même entrée donnent
  * toujours le même résultat, ce qui permet de tester chaque règle (et des exécutions entières sur un réseau simulé).
- * Voir docs/protocole.md pour le pseudo-code, les diagrammes et les preuves.
+ * Voir docs/etape-3.3.md pour le pseudo-code, les diagrammes et les preuves.
  *
  * <h3>Principe</h3>
  * Chaque fourchette k a UN jeton unique ; manger = détenir les jetons de ses deux fourchettes. Les demandes sont

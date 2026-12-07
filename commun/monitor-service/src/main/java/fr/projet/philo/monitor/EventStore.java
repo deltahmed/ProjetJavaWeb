@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
  * Le serveur web traite chaque POST sur un thread différent : toutes les méthodes sont synchronisées.
  * <p>
  * <b>Ordre de l'historique</b> : tri total par (lamport, philosopherId). Ce que cela garantit : l'ordre propre à chaque
- * philosophe, et la causalité quand des messages sont échangés (étapes 4+). Ce que cela NE garantit PAS : à l'étape 1, les
+ * philosophe, et la causalité quand des messages sont échangés (étapes 3.3+). Ce que cela NE garantit PAS : à l'étape 1, les
  * horloges sont purement locales (aucun message entre philosophes), donc l'ordre entre philosophes est un départage arbitraire.
  */
 @Component
@@ -33,16 +33,24 @@ public class EventStore {
 
     /** @return true si nouvel événement, false si doublon (un envoi retenté ne crée pas de doublon). */
     public synchronized boolean add(PhilosopherEvent e) {
-        if (!seen.add(e.philosopherId() + ":" + e.lamport() + ":" + e.type())) {
+        if (!seen.add(key(e))) {
             return false;
         }
         events.add(e);
         if (events.size() > capacity) {
             PhilosopherEvent old = events.remove(0);
-            seen.remove(old.philosopherId() + ":" + old.lamport() + ":" + old.type());
+            seen.remove(key(old));
         }
         version.incrementAndGet();
         return true;
+    }
+
+    /**
+     * Identité d'un événement. L'heure physique en fait partie : un philosophe redémarré repart avec une horloge de Lamport
+     * à zéro, et ses nouveaux événements ne doivent pas passer pour des doublons des anciens.
+     */
+    private static String key(PhilosopherEvent e) {
+        return e.philosopherId() + ":" + e.lamport() + ":" + e.type() + ":" + e.physicalTime();
     }
 
     /** Historique trié par (lamport, id). */

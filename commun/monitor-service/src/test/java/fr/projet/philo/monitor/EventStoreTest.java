@@ -28,9 +28,19 @@ class EventStoreTest {
     @Test
     void doublonIgnore() {
         EventStore store = new EventStore(100);
-        assertThat(store.add(ev("P1", EventType.HUNGRY, 1))).isTrue();
-        assertThat(store.add(ev("P1", EventType.HUNGRY, 1))).isFalse();
+        PhilosopherEvent event = ev("P1", EventType.HUNGRY, 1);
+        assertThat(store.add(event)).isTrue();
+        assertThat(store.add(event)).isFalse();       // un envoi retenté retransmet exactement le même événement
         assertThat(store.history()).hasSize(1);
+    }
+
+    @Test
+    void philosopheRedemarreNEstPasPrisPourUnDoublon() {
+        EventStore store = new EventStore(100);
+        Instant before = Instant.parse("2026-01-01T10:00:00Z");
+        assertThat(store.add(new PhilosopherEvent("P1", EventType.HUNGRY, 1, Map.of(), before, List.of(), Map.of()))).isTrue();
+        assertThat(store.add(new PhilosopherEvent("P1", EventType.HUNGRY, 1, Map.of(), before.plusSeconds(30), List.of(),
+                Map.of()))).isTrue();
     }
 
     @Test

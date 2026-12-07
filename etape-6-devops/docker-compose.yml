@@ -1,15 +1,19 @@
-# Étape 8 : pile complète = protocole à jetons (HTTP) + Kafka KRaft (événements, tâches du graphe) + Master-Worker
-# + Prometheus + Grafana (dashboard provisionné). Aucun ZooKeeper : Kafka en mode KRaft.
+name: diner
+# Étape 6 : pile complète = philosophes (jetons en HTTP, un Master et quatre Workers) + Kafka (événements, tâches)
+# + Prometheus + Grafana (tableau de bord préconfiguré). Aucun ZooKeeper : Kafka en mode KRaft.
 x-philosopher: &philosopher
+  pull_policy: build
   build:
     context: ../
     args:
-      MODULE: etape-08-devops/philosopher-service
+      MODULE: etape-6-devops/philosopher-service
   depends_on:
     monitor: {condition: service_healthy}
     kafka: {condition: service_healthy}
   environment: &philo-env
     EVENTS: kafka
+    SPRING_PROFILES_ACTIVE: kafka
+    MASTER_URL: http://philosopher-0:8080
     KAFKA_BOOTSTRAP: kafka:9092
     MONITOR_URL: http://monitor:8080
     PEERS: http://philosopher-0:8080,http://philosopher-1:8080,http://philosopher-2:8080,http://philosopher-3:8080,http://philosopher-4:8080
@@ -22,16 +26,6 @@ x-philosopher: &philosopher
     EAT_MAX_MS: ${EAT_MAX_MS:-1500}
     RETRANSMIT_MS: ${RETRANSMIT_MS:-2000}
     MAX_RETRIES: ${MAX_RETRIES:-5}
-  restart: unless-stopped
-
-x-worker: &worker
-  build:
-    context: ../
-    args:
-      MODULE: etape-07-master-worker/graph-compute
-  depends_on:
-    master: {condition: service_healthy}
-    kafka: {condition: service_healthy}
   restart: unless-stopped
 
 services:
@@ -61,90 +55,45 @@ services:
       retries: 30
 
   monitor:
+    pull_policy: build
     build: {context: ../, args: {MODULE: commun/monitor-service}}
     depends_on:
       kafka: {condition: service_healthy}
     environment:
       SPRING_PROFILES_ACTIVE: kafka
       KAFKA_BOOTSTRAP: kafka:9092
-      ETAPE: "Étape 8 — DevOps (Kafka + Prometheus + Grafana)"
+      ETAPE: "Étape 6 — DevOps (Kafka + Prometheus + Grafana)"
     ports: ["8080:8080"]
 
   philosopher-0:
     <<: *philosopher
-    environment: {<<: *philo-env, PHILO_ID: P0}
+    environment: {<<: *philo-env, PHILO_ID: P0, ROLE: MASTER, WORKER_ID: P0, SELF_URL: "http://philosopher-0:8080"}
     ports: ["8081:8080"]
 
   philosopher-1:
     <<: *philosopher
-    environment: {<<: *philo-env, PHILO_ID: P1}
+    environment: {<<: *philo-env, PHILO_ID: P1, ROLE: WORKER, WORKER_ID: P1, SELF_URL: "http://philosopher-1:8080"}
     ports: ["8082:8080"]
 
   philosopher-2:
     <<: *philosopher
-    environment: {<<: *philo-env, PHILO_ID: P2}
+    environment: {<<: *philo-env, PHILO_ID: P2, ROLE: WORKER, WORKER_ID: P2, SELF_URL: "http://philosopher-2:8080"}
     ports: ["8083:8080"]
 
   philosopher-3:
     <<: *philosopher
-    environment: {<<: *philo-env, PHILO_ID: P3}
+    environment: {<<: *philo-env, PHILO_ID: P3, ROLE: WORKER, WORKER_ID: P3, SELF_URL: "http://philosopher-3:8080"}
     ports: ["8084:8080"]
 
   philosopher-4:
     <<: *philosopher
-    environment: {<<: *philo-env, PHILO_ID: P4}
+    environment: {<<: *philo-env, PHILO_ID: P4, ROLE: WORKER, WORKER_ID: P4, SELF_URL: "http://philosopher-4:8080"}
     ports: ["8085:8080"]
-
-  master:
-    build:
-      context: ../
-      args:
-        MODULE: etape-07-master-worker/graph-compute
-    depends_on:
-      kafka: {condition: service_healthy}
-    environment:
-      ROLE: MASTER
-      SPRING_PROFILES_ACTIVE: kafka
-      KAFKA_BOOTSTRAP: kafka:9092
-    ports: ["8100:8080"]
-
-  worker-1:
-    <<: *worker
-    environment:
-      ROLE: WORKER
-      WORKER_ID: w1
-      SELF_URL: http://worker-1:8080
-      MASTER_URL: http://master:8080
-      SPRING_PROFILES_ACTIVE: kafka
-      KAFKA_BOOTSTRAP: kafka:9092
-    ports: ["8101:8080"]
-
-  worker-2:
-    <<: *worker
-    environment:
-      ROLE: WORKER
-      WORKER_ID: w2
-      SELF_URL: http://worker-2:8080
-      MASTER_URL: http://master:8080
-      SPRING_PROFILES_ACTIVE: kafka
-      KAFKA_BOOTSTRAP: kafka:9092
-    ports: ["8102:8080"]
-
-  worker-3:
-    <<: *worker
-    environment:
-      ROLE: WORKER
-      WORKER_ID: w3
-      SELF_URL: http://worker-3:8080
-      MASTER_URL: http://master:8080
-      SPRING_PROFILES_ACTIVE: kafka
-      KAFKA_BOOTSTRAP: kafka:9092
-    ports: ["8103:8080"]
 
   prometheus:
     image: prom/prometheus:v3.1.0
     volumes:
-      - ./observabilite/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observabilite/prometheus.yml:/etc/prometheus/prometheus.yml:ro,z
     ports: ["9090:9090"]
 
   grafana:
@@ -153,7 +102,7 @@ services:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
     volumes:
-      - ./observabilite/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./observabilite/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./observabilite/grafana/provisioning:/etc/grafana/provisioning:ro,z
+      - ./observabilite/grafana/dashboards:/var/lib/grafana/dashboards:ro,z
     ports: ["3000:3000"]
     depends_on: [prometheus]

@@ -4,26 +4,31 @@ include:
   - docker-compose.yml
 services:
   philo-k0:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/philosophes-distribue}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092", PHILO_ID: "0", RUN_ID: "${RUN_ID:-demo}", REPAS: "2"}
     depends_on:
       kafka: {condition: service_healthy}
   philo-k1:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/philosophes-distribue}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092", PHILO_ID: "1", RUN_ID: "${RUN_ID:-demo}", REPAS: "2"}
     depends_on:
       kafka: {condition: service_healthy}
   philo-k2:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/philosophes-distribue}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092", PHILO_ID: "2", RUN_ID: "${RUN_ID:-demo}", REPAS: "2"}
     depends_on:
       kafka: {condition: service_healthy}
   philo-k3:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/philosophes-distribue}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092", PHILO_ID: "3", RUN_ID: "${RUN_ID:-demo}", REPAS: "2"}
     depends_on:
       kafka: {condition: service_healthy}
   philo-k4:
+    pull_policy: build
     build: {context: .., dockerfile: Dockerfile, args: {MODULE: tp3-kafka/philosophes-distribue}}
     environment: {KAFKA_BOOTSTRAP: "kafka:19092", PHILO_ID: "4", RUN_ID: "${RUN_ID:-demo}", REPAS: "2"}
     depends_on:

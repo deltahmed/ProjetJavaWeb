@@ -1,4 +1,4 @@
-package fr.projet.philo.etape6;
+package fr.projet.philo.etape4;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
@@ -11,8 +11,8 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.http.Fault;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import com.github.tomakehurst.wiremock.stubbing.Scenario;
-import fr.projet.philo.etape4.node.HttpTransport;
-import fr.projet.philo.etape4.protocol.Message;
+import fr.projet.philo.etape33.node.HttpTransport;
+import fr.projet.philo.etape33.protocol.Message;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;

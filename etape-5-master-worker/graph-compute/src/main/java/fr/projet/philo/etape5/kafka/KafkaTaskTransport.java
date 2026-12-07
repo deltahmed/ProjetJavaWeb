@@ -1,9 +1,9 @@
-package fr.projet.philo.etape7.kafka;
+package fr.projet.philo.etape5.kafka;
 
-import fr.projet.philo.etape7.Task;
-import fr.projet.philo.etape7.TaskResult;
-import fr.projet.philo.etape7.master.TaskTransport;
-import fr.projet.philo.etape7.master.WorkerRegistry;
+import fr.projet.philo.etape5.Task;
+import fr.projet.philo.etape5.TaskResult;
+import fr.projet.philo.etape5.master.TaskTransport;
+import fr.projet.philo.etape5.master.WorkerRegistry;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -80,10 +80,14 @@ public class KafkaTaskTransport implements TaskTransport, AutoCloseable {
             consumer.subscribe(List.of(RESULTS));
             while (running) {
                 for (ConsumerRecord<String, String> record : consumer.poll(Duration.ofMillis(300))) {
-                    TaskResult result = mapper.readValue(record.value(), TaskResult.class);
-                    CompletableFuture<TaskResult> f = pending.get(key(result.taskId(), result.attempt()));
-                    if (f != null) {
-                        f.complete(result);          // sinon : résultat d'une tentative abandonnée ou d'un autre master
+                    try {
+                        TaskResult result = mapper.readValue(record.value(), TaskResult.class);
+                        CompletableFuture<TaskResult> f = pending.get(key(result.taskId(), result.attempt()));
+                        if (f != null) {
+                            f.complete(result);          // sinon : résultat d'une tentative abandonnée ou d'un autre master
+                        }
+                    } catch (RuntimeException e) {
+                        log.warn("résultat illisible ignoré : {}", e.getMessage());
                     }
                 }
             }
