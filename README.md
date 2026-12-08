@@ -23,6 +23,8 @@
 
 ## A propos du projet
 
+Voir [les slides](Slide.pdf) et [le rapport du projet](Rapport.pdf).
+
 Des philosophes sont assis autour d'une table. Chacun pense, puis a faim, puis mange. Pour manger il lui faut **deux fourchettes**, et il n'y en a pas assez pour que tout le monde mange en même temps. Derrière cette histoire se cache un vrai problème d'informatique : comment partager des ressources entre plusieurs programmes sans que deux d'entre eux utilisent la même, sans que tout se bloque, et sans que l'un attende pour toujours.
 
 Ici, chaque philosophe est un **microservice** : un petit programme indépendant qui communique avec les autres par le réseau. Le projet avance par étapes, de la version la plus naïve à une version distribuée, testée et supervisée. Un tableau de bord web montre en direct qui pense, qui attend et qui mange.
